@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   title: "Industries We Serve",
   description: "Livtech serves healthcare, education, finance, retail, logistics, manufacturing, government, and more with specialized digital transformation solutions.",
   keywords: ["healthcare software India", "edtech development", "fintech solutions", "retail e-commerce development", "government IT solutions", "industry-specific software"],
-  alternates: { canonical: "https://livetech.in/industries" },
+  alternates: { canonical: "/industries" },
   openGraph: {
     title: "Industries We Serve | Livtech",
     description: "Specialized digital solutions for healthcare, education, fintech, retail, logistics, and more.",
-    url: "https://livetech.in/industries",
+    url: "/industries",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech Industries" }],
   },
   twitter: { card: "summary_large_image", title: "Industries We Serve | Livtech", description: "Specialized digital solutions for healthcare, education, fintech, retail, logistics, and more." },

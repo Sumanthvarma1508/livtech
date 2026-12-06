@@ -33,7 +33,7 @@ export default function RequestQuotePage() {
                 <span className="gradient-text-static">Project Quote</span>
               </h1>
               <p className="text-[15px] text-black/60 mb-8 leading-relaxed">
-                Fill out the form and we'll provide a detailed, no-obligation quote within 24 hours.
+                Fill out the form and we&apos;ll provide a detailed, no-obligation quote within 24 hours.
                 Our proposals are thorough, transparent, and tailored to your specific requirements.
               </p>
 

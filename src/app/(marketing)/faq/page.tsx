@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   title: "FAQ",
   description: "Frequently asked questions about Livtech's services, process, pricing, timelines, and technology stack. Get answers before you reach out.",
   keywords: ["web development FAQ", "software company questions", "IT services FAQ India", "how much does a website cost", "how long to build an app"],
-  alternates: { canonical: "https://livetech.in/faq" },
+  alternates: { canonical: "/faq" },
   openGraph: {
     title: "FAQ | Livtech",
     description: "Answers to the most common questions about working with Livtech -- process, pricing, timelines, and tech.",
-    url: "https://livetech.in/faq",
+    url: "/faq",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech FAQ" }],
   },
   twitter: { card: "summary_large_image", title: "FAQ | Livtech", description: "Answers to the most common questions about working with Livtech -- process, pricing, timelines, and tech." },

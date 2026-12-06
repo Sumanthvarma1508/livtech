@@ -1,56 +1,20 @@
-import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { createLeadRoute, f } from "@/lib/server/lead-route";
 
-const contactSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  company: z.string().optional(),
-  service: z.string().optional(),
-  message: z.string().min(20),
+export const POST = createLeadRoute({
+  name: "contact",
+  success: "Message received. We'll get back to you within 24 hours.",
+  schema: z.object({
+    name: f.name,
+    email: f.email,
+    phone: f.phone.optional(),
+    company: f.short.optional(),
+    service: f.short.optional(),
+    message: f.long.min(20),
+  }),
+  toLead: (d) => ({
+    subject: `New enquiry: ${d.name}${d.service ? ` · ${d.service}` : ""}`,
+    replyTo: d.email,
+    fields: { Name: d.name, Email: d.email, Phone: d.phone, Company: d.company, Service: d.service, Message: d.message },
+  }),
 });
-
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const data = contactSchema.parse(body);
-
-    // Save to database (when Prisma is configured)
-    // const lead = await prisma.lead.create({
-    //   data: {
-    //     name: data.name,
-    //     email: data.email,
-    //     phone: data.phone,
-    //     company: data.company,
-    //     service: data.service,
-    //     message: data.message,
-    //     source: "CONTACT_FORM",
-    //   },
-    // });
-
-    // Send email notification (when Resend is configured)
-    // await sendContactNotification(data);
-    // await sendContactConfirmation(data);
-
-    // Log for development
-    console.log("Contact form submission:", data);
-
-    return NextResponse.json(
-      { success: true, message: "Message received. We'll get back to you within 24 hours." },
-      { status: 201 }
-    );
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json(
-        { success: false, errors: error.issues },
-        { status: 400 }
-      );
-    }
-
-    console.error("Contact API error:", error);
-    return NextResponse.json(
-      { success: false, message: "Internal server error" },
-      { status: 500 }
-    );
-  }
-}

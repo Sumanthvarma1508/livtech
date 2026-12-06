@@ -26,7 +26,7 @@ export function CTA() {
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/[0.04] border border-black/[0.10] mb-6">
             <div className="w-1.5 h-1.5 rounded-full bg-[#a8c490] animate-pulse" />
             <span className="text-[11px] font-semibold text-black/50 uppercase tracking-wider">
-              Let's Build Something Great
+              Let&apos;s Build Something Great
             </span>
           </div>
 
@@ -38,7 +38,7 @@ export function CTA() {
 
           <p className="text-[13.5px] text-black/60 mb-7 max-w-xl mx-auto leading-relaxed">
             Join 45+ businesses that have partnered with Livetech.in to build powerful digital
-            solutions. Let's discuss your project today — consultation is free.
+            solutions. Let&apos;s discuss your project today — consultation is free.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -60,7 +60,7 @@ export function CTA() {
           </div>
 
           <p className="mt-6 text-[11px] text-black/62">
-            No commitment required. We'll get back to you within 24 hours.
+            No commitment required. We&apos;ll get back to you within 24 hours.
           </p>
         </motion.div>
       </div>

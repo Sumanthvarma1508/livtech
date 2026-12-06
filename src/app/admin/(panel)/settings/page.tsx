@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Save, Globe, Mail, Shield, Bell } from "lucide-react";
+import { Save, Globe, Mail, Shield } from "lucide-react";
 
 export const metadata: Metadata = { title: "Settings" };
 

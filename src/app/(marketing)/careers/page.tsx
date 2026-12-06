@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "Careers",
   description: "Join the Livtech team. We are hiring passionate technologists, designers, and marketers. Build the future with us in Hyderabad and remote.",
   keywords: ["jobs at Livtech", "software developer jobs Hyderabad", "IT careers India", "tech jobs remote India", "developer hiring Hyderabad"],
-  alternates: { canonical: "https://livetech.in/careers" },
+  alternates: { canonical: "/careers" },
   openGraph: {
     title: "Careers | Livtech",
     description: "Join Livtech -- we are hiring developers, designers, and marketers. Work on cutting-edge digital products.",
-    url: "https://livetech.in/careers",
+    url: "/careers",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Careers at Livtech" }],
   },
   twitter: { card: "summary_large_image", title: "Careers | Livtech", description: "Join Livtech -- we are hiring developers, designers, and marketers. Work on cutting-edge digital products." },

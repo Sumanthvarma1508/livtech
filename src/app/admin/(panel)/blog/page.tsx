@@ -1,5 +1,4 @@
 ﻿import type { Metadata } from "next";
-import Link from "next/link";
 import { Plus, Search, Edit, Trash2, Eye } from "lucide-react";
 
 export const metadata: Metadata = { title: "Blog" };

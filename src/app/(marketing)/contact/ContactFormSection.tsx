@@ -1,19 +1,21 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Loader2, Send, CheckCircle } from "lucide-react";
+import { ArrowUpRight, Check, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils/cn";
 
 const contactSchema = z.object({
   name:    z.string().min(2, "Name must be at least 2 characters"),
   email:   z.string().email("Please enter a valid email address"),
   phone:   z.string().optional(),
   company: z.string().optional(),
-  service: z.string().optional(),
+  service: z.string().nullish().transform((v) => v ?? undefined), // radio group yields null when nothing is picked
   message: z.string().min(20, "Message must be at least 20 characters"),
+  website: z.string().optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -24,15 +26,18 @@ const services = [
   "AI Solutions", "Custom Software", "Cybersecurity", "Other",
 ];
 
-const inputCls = "w-full px-3.5 py-2.5 rounded-xl bg-black/[0.04] border border-black/[0.09] text-black/90 placeholder:text-black/62 text-[13px] focus:outline-none focus:border-[#3d5a2e]/40 focus:bg-black/[0.06] transition-all";
-const labelCls = "block text-[11px] font-medium text-black/58 mb-1.5";
+const inputCls =
+  "w-full rounded-2xl border border-[#151310]/10 bg-[#F4EBDD]/60 px-5 py-4 text-[15px] text-[#151310] placeholder:text-[#151310]/40 transition-all duration-300 focus:border-[#F9821B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#F9821B]/15";
+const labelCls = "mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#151310]/60";
+const errCls = "mt-1.5 text-[12px] font-medium text-[#C9520A]";
 
 export function ContactFormSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactFormData>({
+  const { register, handleSubmit, control, formState: { errors, isSubmitting }, reset } = useForm<z.input<typeof contactSchema>, unknown, ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
+  const selected = useWatch({ control, name: "service" });
 
   const onSubmit = async (data: ContactFormData) => {
     try {
@@ -41,89 +46,124 @@ export function ContactFormSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error();
+      const json = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(json?.message);
       setIsSubmitted(true);
       reset();
       toast.success("Message sent! We'll get back to you within 24 hours.");
-    } catch {
-      toast.error("Failed to send message. Please try again or email us directly.");
+    } catch (e) {
+      toast.error((e as Error).message || "Failed to send message. Please try again or email us directly.");
     }
   };
 
   if (isSubmitted) {
     return (
-      <div className="p-8 rounded-2xl bg-black/[0.02] border border-black/[0.07] text-center">
-        <div className="w-14 h-14 rounded-full bg-[#86a372]/10 border border-[#3d5a2e]/20 flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-7 h-7 text-[#3d5a2e]" />
+      <div className="rounded-[32px] border border-[#151310]/10 bg-[#FFFAF2] p-10 text-center shadow-[0_40px_80px_-40px_rgba(60,25,0,0.35)] md:p-14">
+        <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-full bg-[#F9821B] text-[#151310]">
+          <Check className="h-9 w-9" strokeWidth={2.5} />
         </div>
-        <h3 className="text-[17px] font-semibold text-[#0a0a08] mb-2">Message Received!</h3>
-        <p className="text-[13px] text-black/60 mb-6 leading-relaxed">
-          Thank you for reaching out. Our team will review your message and get back to you within 24 hours.
+        <h3 className="font-display text-5xl md:text-6xl">Brief received.</h3>
+        <p className="mx-auto mt-4 max-w-sm text-[15px] leading-relaxed text-[#151310]/70">
+          Thank you for reaching out. Our team will review your project and get back to you within 24 hours.
         </p>
         <button
           onClick={() => setIsSubmitted(false)}
-          className="px-5 py-2.5 text-[13px] font-medium text-black/70 rounded-full border border-black/[0.12] hover:bg-black/[0.04] transition-colors"
+          className="mt-8 rounded-full border-[1.5px] border-[#151310] px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-[#151310] hover:text-[#F4EBDD]"
         >
-          Send Another Message
+          Send another brief
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="p-6 rounded-2xl bg-black/[0.02] border border-black/[0.07] space-y-4">
-      <h2 className="text-[15px] font-semibold text-[#0a0a08] mb-2">Send us a Message</h2>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="relative rounded-[32px] border border-[#151310]/10 bg-[#FFFAF2] p-6 shadow-[0_40px_80px_-40px_rgba(60,25,0,0.35)] sm:p-8 md:p-12"
+    >
+      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" {...register("website")} />
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="font-display text-5xl md:text-6xl">Project brief</h2>
+        <span className="text-[13px] text-[#151310]/55">Takes about 2 minutes</span>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Service chips */}
+      <fieldset>
+        <legend className={labelCls}>What do you need?</legend>
+        <div className="mt-1 flex flex-wrap gap-2">
+          {services.map((s) => {
+            const on = selected === s;
+            return (
+              <label
+                key={s}
+                className={cn(
+                  "cursor-pointer select-none rounded-full border px-4 py-2.5 text-[13px] font-medium transition-all duration-300",
+                  on
+                    ? "border-[#151310] bg-[#151310] text-[#F4EBDD]"
+                    : "border-[#151310]/15 bg-white/60 text-[#151310]/75 hover:border-[#151310]/40 hover:text-[#151310]"
+                )}
+              >
+                <input type="radio" value={s} {...register("service")} className="sr-only" />
+                {on && <Check className="-ml-0.5 mr-1.5 inline h-3.5 w-3.5 text-[#F9821B]" strokeWidth={3} />}
+                {s}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <div>
-          <label className={labelCls}>Full Name <span className="text-red-400/80">*</span></label>
-          <input {...register("name")} type="text" placeholder="John Doe" className={inputCls} />
-          {errors.name && <p className="mt-1 text-[11px] text-red-400/80">{errors.name.message}</p>}
+          <label htmlFor="cf-name" className={labelCls}>Full name *</label>
+          <input id="cf-name" {...register("name")} type="text" placeholder="John Doe" autoComplete="name" className={inputCls} />
+          {errors.name && <p className={errCls}>{errors.name.message}</p>}
         </div>
         <div>
-          <label className={labelCls}>Email Address <span className="text-red-400/80">*</span></label>
-          <input {...register("email")} type="email" placeholder="john@company.com" className={inputCls} />
-          {errors.email && <p className="mt-1 text-[11px] text-red-400/80">{errors.email.message}</p>}
+          <label htmlFor="cf-email" className={labelCls}>Email address *</label>
+          <input id="cf-email" {...register("email")} type="email" placeholder="john@company.com" autoComplete="email" className={inputCls} />
+          {errors.email && <p className={errCls}>{errors.email.message}</p>}
         </div>
         <div>
-          <label className={labelCls}>Phone</label>
-          <input {...register("phone")} type="tel" placeholder="+91 9XXXXXXXXX" className={inputCls} />
+          <label htmlFor="cf-phone" className={labelCls}>Phone</label>
+          <input id="cf-phone" {...register("phone")} type="tel" placeholder="+91 9XXXXXXXXX" autoComplete="tel" className={inputCls} />
         </div>
         <div>
-          <label className={labelCls}>Company</label>
-          <input {...register("company")} type="text" placeholder="Your Company" className={inputCls} />
+          <label htmlFor="cf-company" className={labelCls}>Company</label>
+          <input id="cf-company" {...register("company")} type="text" placeholder="Your company" autoComplete="organization" className={inputCls} />
         </div>
       </div>
 
-      <div>
-        <label className={labelCls}>Service Interested In</label>
-        <select {...register("service")} className={inputCls} style={{ background: "rgba(0,0,0,0.04)" }}>
-          <option value="" className="bg-[#f5f5f3] text-black/62">Select a service</option>
-          {services.map((s) => (
-            <option key={s} value={s} className="bg-[#f5f5f3] text-[#0a0a08]">{s}</option>
-          ))}
-        </select>
+      <div className="mt-5">
+        <label htmlFor="cf-message" className={labelCls}>Tell us about the project *</label>
+        <textarea
+          id="cf-message"
+          {...register("message")}
+          rows={6}
+          placeholder="Goals, timeline, budget, links to anything that inspires you…"
+          className={cn(inputCls, "resize-none")}
+        />
+        {errors.message && <p className={errCls}>{errors.message.message}</p>}
       </div>
 
-      <div>
-        <label className={labelCls}>Message <span className="text-red-400/80">*</span></label>
-        <textarea {...register("message")} rows={5} placeholder="Tell us about your project, goals, timeline, and budget..." className={inputCls + " resize-none"} />
-        {errors.message && <p className="mt-1 text-[11px] text-red-400/80">{errors.message.message}</p>}
+      <div className="mt-8 flex flex-col-reverse items-start justify-between gap-5 sm:flex-row sm:items-center">
+        <p className="max-w-xs text-[12px] leading-relaxed text-[#151310]/55">
+          By submitting, you agree to our{" "}
+          <a href="/privacy-policy" className="underline decoration-[#F9821B] decoration-2 underline-offset-2 hover:text-[#151310]">
+            Privacy Policy
+          </a>
+          . No spam, ever.
+        </p>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="group flex w-full items-center justify-between gap-4 rounded-full bg-[#151310] py-3 pl-7 pr-3 text-sm font-semibold uppercase tracking-[0.1em] text-[#F4EBDD] transition-transform duration-300 hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {isSubmitting ? "Sending…" : "Send project brief"}
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#F9821B] text-[#151310] transition-transform duration-500 group-hover:rotate-45">
+            {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
+          </span>
+        </button>
       </div>
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full flex items-center justify-center gap-2 py-2.5 px-6 text-[13px] font-semibold text-white bg-[#0a0a08] rounded-full hover:bg-[#0a0a08]/85 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
-      >
-        {isSubmitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Send Message</>}
-      </button>
-
-      <p className="text-[11px] text-black/60 text-center">
-        By submitting, you agree to our{" "}
-        <a href="/privacy-policy" className="text-black/58 hover:text-black/80 transition-colors">Privacy Policy</a>.
-        No spam, ever.
-      </p>
     </form>
   );
 }

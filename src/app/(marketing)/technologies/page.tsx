@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   title: "Technologies",
   description: "Explore the 50+ technologies Livtech works with -- from React and Next.js to AWS, Python, Flutter, and TensorFlow.",
   keywords: ["React development", "Next.js agency", "Flutter app development", "AWS cloud services", "Python AI development", "Node.js backend"],
-  alternates: { canonical: "https://livetech.in/technologies" },
+  alternates: { canonical: "/technologies" },
   openGraph: {
     title: "Technologies | Livtech",
     description: "50+ technologies -- React, Next.js, Flutter, AWS, Python, TensorFlow, and more. We use the right stack for your project.",
-    url: "https://livetech.in/technologies",
+    url: "/technologies",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech Tech Stack" }],
   },
   twitter: { card: "summary_large_image", title: "Technologies | Livtech", description: "50+ technologies -- React, Next.js, Flutter, AWS, Python, TensorFlow, and more." },

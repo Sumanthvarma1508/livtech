@@ -9,6 +9,7 @@ import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { navigation } from "@/lib/constants/navigation";
 import { siteConfig } from "@/lib/constants/site";
+import { hidesLegacyChrome } from "@/lib/constants/themed-routes";
 
 export function Navbar() {
   const [scrolled, setScrolled]     = useState(false);
@@ -22,15 +23,21 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  // Close menus on navigation (adjusting state during render, per React docs).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
     setMobileOpen(false);
     setServicesOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
+
+  // Themed routes render their own immersive navigation (see components/home/HomeNav).
+  if (hidesLegacyChrome(pathname)) return null;
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);

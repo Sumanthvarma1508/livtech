@@ -18,7 +18,7 @@ export function FloatingContact() {
     <div className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3">
       <div className="flex items-center gap-2.5">
         {hovered && (
-          <span className="px-3 py-1.5 rounded-full bg-white/95 border border-black/[0.10] text-[11px] text-black/70 font-medium whitespace-nowrap backdrop-blur-md shadow-xl animate-fade-in">
+          <span className="px-3 py-1.5 rounded-full bg-[#151310] border border-[#151310] text-[11px] text-[#F4EBDD] font-medium whitespace-nowrap backdrop-blur-md shadow-xl animate-fade-in">
             Chat on WhatsApp
           </span>
         )}
@@ -32,12 +32,12 @@ export function FloatingContact() {
           style={{
             width: 52,
             height: 52,
-            background: "linear-gradient(135deg, #25d366 0%, #128c7e 100%)",
-            boxShadow: "0 4px 24px rgba(37,211,102,0.35), 0 2px 8px rgba(0,0,0,0.4)",
+            background: "linear-gradient(135deg, #FFA24D 0%, #F9821B 45%, #C9520A 100%)",
+            boxShadow: "0 10px 28px -6px rgba(201,82,10,0.55), inset 0 1px 0 rgba(255,255,255,0.35)",
           }}
           aria-label="Chat on WhatsApp"
         >
-          <WhatsAppIcon className="w-6 h-6 text-[#0a0a08]" />
+          <WhatsAppIcon className="w-6 h-6 text-[#151310]" />
         </a>
       </div>
     </div>

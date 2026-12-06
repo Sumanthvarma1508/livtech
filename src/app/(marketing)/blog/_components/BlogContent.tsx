@@ -6,33 +6,8 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { Clock, ArrowRight } from "lucide-react";
 
-/* ── Types ── */
-type Post = {
-  slug: string; title: string; excerpt: string; category: string;
-  readTime: number; publishedAt: string; thumbnail: string; featured: boolean;
-};
+import type { BlogListItem as Post } from "@/lib/content/blog";
 
-/* ── All 16 blog posts ── */
-const POSTS: Post[] = [
-  { slug: "top-web-development-trends-2025",  title: "Top Web Development Trends Shaping 2025",                           excerpt: "From AI-powered interfaces to edge computing and WebAssembly, discover the technologies redefining how we build for the web in 2025.",                               category: "Web Development",   readTime:  8, publishedAt: "Jan 15, 2025",  thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",    featured: true  },
-  { slug: "flutter-vs-react-native-2025",      title: "Flutter vs React Native: Which to Choose in 2025?",                 excerpt: "A comprehensive comparison of Flutter and React Native covering performance, ecosystem, developer experience, and which framework suits your project best.",          category: "Mobile Dev",        readTime: 12, publishedAt: "Jan 8, 2025",   thumbnail: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80",  featured: true  },
-  { slug: "ai-chatbots-business-automation",   title: "How AI Chatbots Are Transforming Business Automation in 2025",      excerpt: "Real-world examples of how businesses use GPT-powered chatbots to reduce costs, improve customer experience, and automate repetitive workflows.",                  category: "AI Solutions",      readTime:  6, publishedAt: "Dec 20, 2024", thumbnail: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80",  featured: true  },
-  { slug: "aws-vs-azure-vs-gcp-2025",          title: "AWS vs Azure vs Google Cloud: Which Platform Is Right for You?",    excerpt: "Breaking down the strengths, weaknesses, pricing, and ideal use cases for the three major cloud platforms to help you make the right choice for your business.",   category: "Cloud",             readTime: 15, publishedAt: "Dec 10, 2024", thumbnail: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",  featured: false },
-  { slug: "seo-technical-guide-2025",          title: "The Complete Technical SEO Guide for 2025",                          excerpt: "Everything you need to know about Core Web Vitals, schema markup, structured data, and technical SEO best practices to rank higher in 2025.",                category: "SEO",               readTime: 20, publishedAt: "Nov 28, 2024", thumbnail: "https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=600&q=80",    featured: false },
-  { slug: "cybersecurity-startup-guide",       title: "Cybersecurity Essentials Every Startup Must Know in 2025",           excerpt: "A practical cybersecurity checklist for startups covering secure coding practices, incident response planning, and employee security training.",                 category: "Cybersecurity",     readTime: 10, publishedAt: "Nov 15, 2024", thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80",    featured: false },
-  { slug: "nextjs-15-features-guide",          title: "Next.js 15: Everything New You Need to Know",                        excerpt: "A deep dive into Next.js 15 biggest updates including Turbopack by default, improved caching, Server Actions improvements, and what it means for your projects.",  category: "Web Development",   readTime:  9, publishedAt: "Nov 5, 2024",  thumbnail: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=600&q=80",  featured: false },
-  { slug: "ui-ux-design-trends-2025",          title: "UI/UX Design Trends That Will Dominate 2025",                        excerpt: "From glassmorphism 2.0 and bento grid layouts to AI-assisted design and micro-interactions, the visual language defining modern digital products.",            category: "UI/UX Design",      readTime:  7, publishedAt: "Oct 22, 2024", thumbnail: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80",    featured: false },
-  { slug: "digital-marketing-roi-guide",       title: "How to Maximise ROI from Digital Marketing in 2025",                 excerpt: "Stop wasting ad spend. This guide breaks down attribution models, budget allocation frameworks, and the channels delivering the highest returns right now.",     category: "Digital Marketing", readTime: 11, publishedAt: "Oct 10, 2024", thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80",  featured: false },
-  { slug: "postgresql-vs-mongodb-2025",        title: "PostgreSQL vs MongoDB: Choosing the Right Database in 2025",         excerpt: "SQL vs NoSQL is a false choice. Both have clear strengths. We break down when to use each based on data model, scale requirements, and team expertise.",         category: "Backend",           readTime: 13, publishedAt: "Sep 25, 2024", thumbnail: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&q=80",    featured: false },
-  { slug: "devops-cicd-best-practices",        title: "DevOps and CI/CD Best Practices for Modern Engineering Teams",       excerpt: "From GitHub Actions to Docker and Kubernetes, the pipelines, patterns, and mindsets that help engineering teams ship faster with confidence.",                     category: "Cloud",             readTime: 14, publishedAt: "Sep 12, 2024", thumbnail: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=600&q=80",  featured: false },
-  { slug: "branding-guide-for-startups",       title: "The Startup Branding Playbook: Build a Brand That Sticks",           excerpt: "Why most startup brands fail and how to build one that earns instant recognition. Covers logo strategy, color psychology, typography, and brand voice.",           category: "Branding",          readTime:  8, publishedAt: "Aug 30, 2024", thumbnail: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80",  featured: false },
-  { slug: "erp-for-small-businesses",          title: "Does Your Small Business Actually Need an ERP System?",              excerpt: "ERP is not just for enterprises anymore. We break down what ERPs do, when your business is ready for one, and how to choose the right platform.",               category: "Custom Software",   readTime: 10, publishedAt: "Aug 15, 2024", thumbnail: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",  featured: false },
-  { slug: "zero-trust-security-explained",     title: "Zero Trust Security: What It Is and Why Every Business Needs It",    excerpt: "The perimeter is dead. Zero Trust assumes breach and verifies every request. Here is what it means in practice and how to start implementing it today.",        category: "Cybersecurity",     readTime:  9, publishedAt: "Jul 28, 2024", thumbnail: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&q=80",    featured: false },
-  { slug: "react-native-performance-tips",     title: "10 React Native Performance Optimisations You Should Know",          excerpt: "Slow React Native apps lose users. From Hermes engine to FlatList optimisation, memo strategies, and native modules, boost your app performance today.",         category: "Mobile Dev",        readTime: 11, publishedAt: "Jul 10, 2024", thumbnail: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=600&q=80",  featured: false },
-  { slug: "building-accessible-websites",      title: "Web Accessibility in 2025: Why It Matters and How to Get It Right",  excerpt: "Over 1 billion people have a disability. Building accessible websites is better UX for everyone. A practical WCAG 2.2 guide for developers.",                  category: "Web Development",   readTime: 12, publishedAt: "Jun 20, 2024", thumbnail: "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80",  featured: false },
-];
-
-/* ── Category color map ── */
 const CAT: Record<string, { bg: string; fg: string }> = {
   "Web Development":   { bg: "#DBEAFE", fg: "#1D4ED8" },
   "Mobile Dev":        { bg: "#CFFAFE", fg: "#0E7490" },
@@ -174,7 +149,7 @@ function FeaturedHeroCard({ post }: { post: Post }) {
 
 /* ── Secondary featured card (posts 2 & 3) ── */
 function FeaturedCard({ post }: { post: Post }) {
-  const { bg, fg } = catColor(post.category);
+  const { fg } = catColor(post.category);
   return (
     <motion.div
       whileHover={{ y: -4, boxShadow: "0 20px 48px rgba(0,0,0,0.09)" }}
@@ -277,7 +252,7 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
 const vp = { once: true, margin: "-80px" as const };
 
 /* ════════ Main export ════════ */
-export function BlogContent() {
+export function BlogContent({ posts: POSTS }: { posts: Post[] }) {
   const featured = POSTS.filter((p) => p.featured);
   const rest     = POSTS.filter((p) => !p.featured);
 
@@ -331,9 +306,9 @@ export function BlogContent() {
             className="flex items-center justify-center gap-3 flex-wrap"
           >
             {[
-              { val: "16",        lbl: "Articles" },
-              { val: "11",        lbl: "Categories" },
-              { val: "170+ min",  lbl: "Total Reading" },
+              { val: String(POSTS.length), lbl: POSTS.length === 1 ? "Article" : "Articles" },
+              { val: String(new Set(POSTS.map((p) => p.category)).size), lbl: "Categories" },
+              { val: `${POSTS.reduce((n, p) => n + p.readTime, 0)} min`, lbl: "Total Reading" },
               { val: "Weekly",    lbl: "New Posts" },
             ].map(({ val, lbl }) => (
               <div key={lbl} className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/[0.07] shadow-sm">
@@ -375,6 +350,7 @@ export function BlogContent() {
       </section>
 
       {/* ─── All Articles with category filter ─── */}
+      {rest.length > 0 && (
       <section className="pb-20" ref={listRef}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -440,6 +416,7 @@ export function BlogContent() {
           )}
         </div>
       </section>
+      )}
     </>
   );
 }

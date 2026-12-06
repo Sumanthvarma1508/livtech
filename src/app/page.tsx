@@ -1,44 +1,30 @@
-import { Hero } from "@/components/sections/Hero";
-import { TrustedBy } from "@/components/sections/TrustedBy";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Services } from "@/components/sections/Services";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { Technologies } from "@/components/sections/Technologies";
-import { Stats } from "@/components/sections/Stats";
-import { Industries } from "@/components/sections/Industries";
-import { Portfolio } from "@/components/sections/Portfolio";
-import { Process } from "@/components/sections/Process";
-import { Pricing } from "@/components/sections/Pricing";
-import { FAQ } from "@/components/sections/FAQ";
-import { CTA } from "@/components/sections/CTA";
+import { HomeExperience } from "@/components/home/HomeExperience";
+import { HomeNav } from "@/components/home/HomeNav";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeIntro } from "@/components/home/HomeIntro";
+import { HomeProducts } from "@/components/home/HomeProducts";
+import { HomeStack } from "@/components/home/HomeStack";
+import { HomeExperienceSection } from "@/components/home/ExperienceSection";
+import { HomeCTA } from "@/components/home/HomeCTA";
 
 export default function HomePage() {
   return (
-    <>
-      {/* Image 1 style — floating icon cards constellation */}
-      <Hero />
+    <HomeExperience>
+      <HomeNav />
+      <div className="home-grain" aria-hidden />
 
-      <TrustedBy />
+      {/* The hero stays pinned (CSS sticky) while the studio intro slides up over it. */}
+      <div className="relative">
+        <div className="sticky top-0 z-0">
+          <HomeHero />
+        </div>
+        <HomeIntro />
+      </div>
 
-      <Services />
-
-      {/* Image 3 style — large feature cards with illustration tops */}
-      <WhyChooseUs />
-
-      {/* Image 4 style — fan / arc tech icons */}
-      <Technologies />
-
-      <Stats />
-      <Industries />
-      <Portfolio />
-      <Process />
-
-      {/* Image 2 style — floating person photo cards around centered text */}
-      <Testimonials />
-
-      <Pricing />
-      <FAQ />
-      <CTA />
-    </>
+      <HomeProducts />
+      <HomeStack />
+      <HomeExperienceSection />
+      <HomeCTA />
+    </HomeExperience>
   );
 }

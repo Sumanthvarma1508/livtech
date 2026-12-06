@@ -66,7 +66,7 @@ function HeroBackground() {
   );
 }
 
-export function BlogPostContent({ post, slug }: { post: BlogPost; slug: string }) {
+export function BlogPostContent({ post }: { post: BlogPost; slug?: string }) {
   const paragraphs = post.content.split("\n\n");
 
   return (

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Anton, Outfit } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { HideOnAdmin, HideOnHome } from "@/components/layout/HideOnHome";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { siteConfig } from "@/lib/constants/site";
@@ -16,6 +17,19 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
   display: "swap",
 });
@@ -34,9 +48,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   alternates: { canonical: siteConfig.url },
   icons: {
-    icon: "/images/logo.png",
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/images/logo.png", type: "image/png" }],
+    shortcut: "/favicon.ico",
+    apple: "/images/apple-icon.png",
   },
   openGraph: {
     type: "website",
@@ -65,10 +79,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${outfit.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body style={{ background: "#ffffff", color: "#0a0a08" }}>
+      <body className="bg-white text-[#0a0a08]">
         <JsonLd data={{
           "@context": "https://schema.org",
           "@graph": [
@@ -143,8 +157,12 @@ export default function RootLayout({
         <Providers>
           <Navbar />
           <main>{children}</main>
-          <Footer />
-          <FloatingContact />
+          <HideOnHome>
+            <Footer />
+          </HideOnHome>
+          <HideOnAdmin>
+            <FloatingContact />
+          </HideOnAdmin>
         </Providers>
       </body>
     </html>

@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "Client Testimonials",
   description: "See what 45+ clients say about Livtech - real reviews from businesses across healthcare, education, fintech, retail, and more.",
   keywords: ["Livtech reviews", "software company testimonials India", "client feedback web development", "IT company ratings Hyderabad"],
-  alternates: { canonical: "https://livetech.in/testimonials" },
+  alternates: { canonical: "/testimonials" },
   openGraph: {
     title: "Client Testimonials | Livtech",
     description: "45+ happy clients share their experience working with Livtech. Rated 5.0 stars.",
-    url: "https://livetech.in/testimonials",
+    url: "/testimonials",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech Testimonials" }],
   },
   twitter: { card: "summary_large_image", title: "Client Testimonials | Livtech", description: "45+ happy clients share their experience working with Livtech. Rated 5.0 stars." },
@@ -43,7 +43,7 @@ export default function TestimonialsPage() {
             What Our Clients <span className="gradient-text-static">Say</span>
           </h1>
           <p className="text-[15px] text-black/60 max-w-xl mx-auto leading-relaxed">
-            45+ happy clients. 50+ successful projects. Here's what they say about working with Livetech.in.
+            45+ happy clients. 50+ successful projects. Here&apos;s what they say about working with Livetech.in.
           </p>
           <div className="flex items-center justify-center gap-2 mt-5">
             <div className="flex gap-0.5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 text-[#c4ba88] fill-[#c4ba88]" />)}</div>

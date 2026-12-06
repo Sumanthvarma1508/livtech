@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Star, Check, X, Trash2 } from "lucide-react";
+import { Star, Check, Trash2 } from "lucide-react";
 
 export const metadata: Metadata = { title: "Testimonials" };
 
@@ -31,7 +31,7 @@ export default function TestimonialsPage() {
                 <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${t.status === "APPROVED" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}`}>{t.status}</span>
               </div>
             </div>
-            <p className="text-sm text-slate-400 italic mb-4">"{t.content}"</p>
+            <p className="text-sm text-slate-400 italic mb-4">&quot;{t.content}&quot;</p>
             <div className="flex items-center justify-between">
               <span className="text-xs text-slate-600">{t.date}</span>
               <div className="flex gap-2">

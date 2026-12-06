@@ -1,33 +1,25 @@
-import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { createLeadRoute, f } from "@/lib/server/lead-route";
 
-const quoteSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(10),
-  company: z.string().optional(),
-  projectType: z.string(),
-  budget: z.string(),
-  timeline: z.string(),
-  description: z.string().min(50),
+export const POST = createLeadRoute({
+  name: "quote",
+  success: "Quote request received. We'll send you a proposal within 24 hours.",
+  schema: z.object({
+    name: f.name,
+    email: f.email,
+    phone: f.phone.min(10),
+    company: f.short.optional(),
+    projectType: f.short.min(1),
+    budget: f.short.min(1),
+    timeline: f.short.min(1),
+    description: f.long.min(50),
+  }),
+  toLead: (d) => ({
+    subject: `Quote request: ${d.name} · ${d.projectType}`,
+    replyTo: d.email,
+    fields: {
+      Name: d.name, Email: d.email, Phone: d.phone, Company: d.company,
+      "Project type": d.projectType, Budget: d.budget, Timeline: d.timeline, Description: d.description,
+    },
+  }),
 });
-
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const data = quoteSchema.parse(body);
-
-    // Save to DB and send emails when configured
-    console.log("Quote request:", data);
-
-    return NextResponse.json(
-      { success: true, message: "Quote request received. We'll send you a proposal within 24 hours." },
-      { status: 201 }
-    );
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ success: false, errors: error.issues }, { status: 400 });
-    }
-    return NextResponse.json({ success: false, message: "Internal server error" }, { status: 500 });
-  }
-}

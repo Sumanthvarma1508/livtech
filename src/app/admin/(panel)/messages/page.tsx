@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Search, Mail, Star, Trash2 } from "lucide-react";
+import { Search, Star, Trash2 } from "lucide-react";
 
 export const metadata: Metadata = { title: "Messages" };
 

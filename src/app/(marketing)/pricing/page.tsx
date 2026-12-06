@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   title: "Pricing",
   description: "Transparent pricing plans for web development, mobile apps, and digital services. No hidden fees. Custom enterprise quotes available.",
   keywords: ["web development pricing India", "mobile app cost", "software development cost Hyderabad", "IT services pricing", "affordable web development"],
-  alternates: { canonical: "https://livetech.in/pricing" },
+  alternates: { canonical: "/pricing" },
   openGraph: {
     title: "Pricing | Livtech",
     description: "Honest, transparent pricing for web development, mobile apps, and digital services. No surprises.",
-    url: "https://livetech.in/pricing",
+    url: "/pricing",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech Pricing" }],
   },
   twitter: { card: "summary_large_image", title: "Pricing | Livtech", description: "Honest, transparent pricing for web development, mobile apps, and digital services. No surprises." },

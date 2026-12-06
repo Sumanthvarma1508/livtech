@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bell, Search, ExternalLink, Moon, Sun } from "lucide-react";
+import { Bell, Search, ExternalLink } from "lucide-react";
 
 export function AdminTopbar() {
   const [notifications] = useState(3);

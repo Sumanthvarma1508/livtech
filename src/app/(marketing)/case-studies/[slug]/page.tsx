@@ -15,7 +15,7 @@ const cases: Record<string, {
     industry: "Healthcare",
     client: "MediCare Solutions",
     duration: "4 months",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80",
     overview: "MediCare Solutions operates a network of 5 hospitals and 12 clinics across Telangana. They approached us to completely digitize their patient experience — from appointment booking to post-visit follow-ups.",
     challenge: "Patient scheduling was entirely manual, requiring phone calls during business hours. Medical records were stored in departmental silos. No-show rates were at 40%, costing the hospital ₹80 lakhs annually in lost appointments.",
     solution: "We designed and built a comprehensive patient portal with real-time appointment booking, automated SMS/email reminders, integrated video consultations via Daily.co, and a unified EHR that pulled records from all 17 locations into a single view. The system integrates with their existing lab management software.",

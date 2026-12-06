@@ -59,7 +59,7 @@ export default function AnalyticsPage() {
         <h2 className="text-sm font-semibold text-[#0a0a08] mb-4">Visitor Trends (Last 30 Days)</h2>
         <div className="h-48 flex items-end gap-1">
           {Array.from({ length: 30 }).map((_, i) => {
-            const height = Math.random() * 80 + 20;
+            const height = 20 + ((i * 37 + 11) % 80); // stable between server and client
             return (
               <div
                 key={i}

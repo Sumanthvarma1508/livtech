@@ -1,33 +1,26 @@
-import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { createLeadRoute, f } from "@/lib/server/lead-route";
 
-const consultationSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(10),
-  company: z.string().optional(),
-  industry: z.string(),
-  projectType: z.string(),
-  preferredDate: z.string().optional(),
-  message: z.string().min(20),
+export const POST = createLeadRoute({
+  name: "consultation",
+  success: "Consultation request received! We'll confirm your slot within 2 hours.",
+  schema: z.object({
+    name: f.name,
+    email: f.email,
+    phone: f.phone.min(10),
+    company: f.short.optional(),
+    industry: f.short.min(1),
+    projectType: f.short.min(1),
+    budget: f.short.optional(),
+    preferredDate: f.short.optional(),
+    message: f.long.optional(),
+  }),
+  toLead: (d) => ({
+    subject: `Consultation request: ${d.name}${d.preferredDate ? ` · ${d.preferredDate}` : ""}`,
+    replyTo: d.email,
+    fields: {
+      Name: d.name, Email: d.email, Phone: d.phone, Company: d.company, Industry: d.industry,
+      "Project type": d.projectType, Budget: d.budget, "Preferred date": d.preferredDate, Message: d.message,
+    },
+  }),
 });
-
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const data = consultationSchema.parse(body);
-
-    // Save to DB and send emails when configured
-    console.log("Consultation booking:", data);
-
-    return NextResponse.json(
-      { success: true, message: "Consultation booked! We'll confirm your slot within 2 hours." },
-      { status: 201 }
-    );
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ success: false, errors: error.issues }, { status: 400 });
-    }
-    return NextResponse.json({ success: false, message: "Internal server error" }, { status: 500 });
-  }
-}

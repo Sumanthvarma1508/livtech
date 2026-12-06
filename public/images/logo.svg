@@ -1,16 +1,16 @@
 <svg viewBox="0 0 330 330" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- L shape: bright lime green top → rich green bottom -->
+    <!-- L shape: light orange top → deep orange bottom -->
     <linearGradient id="l-grad" x1="52" y1="48" x2="112" y2="292" gradientUnits="userSpaceOnUse">
-      <stop offset="0%"   stop-color="#4ADE80"/>
-      <stop offset="55%"  stop-color="#22C55E"/>
-      <stop offset="100%" stop-color="#16A34A"/>
+      <stop offset="0%"   stop-color="#FFA24C"/>
+      <stop offset="55%"  stop-color="#F9821B"/>
+      <stop offset="100%" stop-color="#D9620C"/>
     </linearGradient>
-    <!-- Arrow shape: cyan top → deep blue bottom-right -->
+    <!-- Arrow shape: orange top → burnt orange bottom-right -->
     <linearGradient id="a-grad" x1="178" y1="50" x2="302" y2="292" gradientUnits="userSpaceOnUse">
-      <stop offset="0%"   stop-color="#22D3EE"/>
-      <stop offset="50%"  stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#1D4ED8"/>
+      <stop offset="0%"   stop-color="#F57A1A"/>
+      <stop offset="50%"  stop-color="#E2650E"/>
+      <stop offset="100%" stop-color="#A8420A"/>
     </linearGradient>
   </defs>
 

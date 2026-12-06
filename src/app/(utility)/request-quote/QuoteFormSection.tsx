@@ -16,6 +16,7 @@ const schema = z.object({
   budget: z.string().min(1, "Select a budget range"),
   timeline: z.string().min(1, "Select a timeline"),
   description: z.string().min(50, "Please provide at least 50 characters describing your project"),
+  website: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -32,15 +33,17 @@ export function QuoteFormSection() {
 
   const onSubmit = async (data: FormData) => {
     try {
-      await fetch("/api/quote", {
+      const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      const json = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(json?.message);
       setSubmitted(true);
       reset();
-    } catch {
-      toast.error("Failed to submit. Please try again.");
+    } catch (e) {
+      toast.error((e as Error).message || "Failed to submit. Please try again or email us directly.");
     }
   };
 
@@ -63,8 +66,9 @@ export function QuoteFormSection() {
   const labelClass = "block text-[11px] font-medium text-black/58 mb-1.5";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="p-6 rounded-2xl bg-black/[0.02] border border-black/[0.07] space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="relative p-6 rounded-2xl bg-black/[0.02] border border-black/[0.07] space-y-4">
       <h2 className="text-[15px] font-semibold text-[#0a0a08]">Project Details</h2>
+      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" {...register("website")} />
 
       <div className="grid grid-cols-2 gap-4">
         <div>

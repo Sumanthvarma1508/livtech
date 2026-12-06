@@ -1,462 +1,280 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import Image from "next/image";
-import {
-  Mail, Phone, MapPin, MessageSquare,
-  Calendar, Clock, ArrowRight, ExternalLink,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Calendar, FileText, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactFormSection } from "../ContactFormSection";
 import { siteConfig } from "@/lib/constants/site";
+import { HomeExperience } from "@/components/home/HomeExperience";
+import { HomeNav } from "@/components/home/HomeNav";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { FloatingObject } from "@/components/home/FloatingObject";
+import { useScrollScene, gsap, scrollToSection } from "@/components/home/motion";
 
-/* ── Pre-defined particle positions (avoids hydration mismatch) ── */
-const PARTICLES = [
-  { left: "11%", top: "14%", delay: 0.0, dur: 4.4 },
-  { left: "27%", top: "7%",  delay: 0.6, dur: 5.1 },
-  { left: "54%", top: "11%", delay: 1.2, dur: 3.9 },
-  { left: "72%", top: "17%", delay: 0.3, dur: 4.8 },
-  { left: "87%", top: "9%",  delay: 0.9, dur: 5.5 },
-  { left: "7%",  top: "54%", delay: 1.5, dur: 4.1 },
-  { left: "84%", top: "59%", delay: 0.4, dur: 3.7 },
-  { left: "19%", top: "74%", delay: 1.8, dur: 5.0 },
-  { left: "64%", top: "69%", delay: 0.7, dur: 4.6 },
-  { left: "44%", top: "84%", delay: 2.1, dur: 3.8 },
+const whatsapp = `https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}`;
+
+const methods = [
+  { Icon: Mail, label: "Email", value: siteConfig.email.hello, href: `mailto:${siteConfig.email.hello}` },
+  { Icon: Phone, label: "Call", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}` },
+  { Icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: whatsapp },
+  { Icon: MapPin, label: "Studio", value: `${siteConfig.address.line1}, ${siteConfig.address.line2}` },
 ];
 
-/* ── Animated ring hero background (same pattern as About / Services) ── */
-function HeroBackground() {
-  const rings = [
-    { r: 200, dur: 30, dir:  1, stroke: "rgba(61,90,46,0.13)", dash: "12 8" },
-    { r: 320, dur: 44, dir: -1, stroke: "rgba(61,90,46,0.08)", dash: "6 14" },
-    { r: 450, dur: 58, dir:  1, stroke: "rgba(61,90,46,0.05)", dash: "4 10" },
-  ];
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Dot grid */}
-      <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="cp-dot" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="rgba(61,90,46,0.28)" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#cp-dot)" />
-      </svg>
-      {/* Radial glow */}
-      <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 65% 60% at 50% 50%, rgba(134,163,114,0.11) 0%, transparent 70%)" }} />
-      {/* Rotating rings */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        {rings.map((rg, i) => (
-          <motion.div
-            key={i}
-            className="absolute"
-            style={{ width: rg.r * 2, height: rg.r * 2, left: -rg.r, top: -rg.r }}
-            animate={{ rotate: rg.dir > 0 ? 360 : -360 }}
-            transition={{ duration: rg.dur, repeat: Infinity, ease: "linear" }}
-          >
-            <svg width="100%" height="100%" viewBox={`0 0 ${rg.r * 2} ${rg.r * 2}`} fill="none">
-              <circle cx={rg.r} cy={rg.r} r={rg.r - 1} stroke={rg.stroke} strokeWidth="1.2" strokeDasharray={rg.dash} />
-              <circle cx={rg.r} cy="3" r="3.5" fill="rgba(61,90,46,0.45)" />
-            </svg>
-          </motion.div>
-        ))}
-      </div>
-      {/* Floating particles */}
-      {PARTICLES.map((p, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 rounded-full bg-[#3d5a2e]/30"
-          style={{ left: p.left, top: p.top }}
-          animate={{ y: [0, -18, 0], opacity: [0, 0.7, 0] }}
-          transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-    </div>
-  );
-}
-
-/* ── Unique element: animated "signal / online" card ── */
-function SignalCard() {
-  return (
-    <div className="relative rounded-2xl bg-white border border-black/[0.07] shadow-sm overflow-hidden p-4">
-      {/* Subtle inner dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.18]"
-        style={{
-          backgroundImage: "radial-gradient(circle, rgba(61,90,46,0.3) 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-      <div className="relative flex flex-col items-center text-center">
-        {/* Live status badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#dcfce7] border border-[#3d5a2e]/20 mb-3">
-          <motion.div
-            className="w-1.5 h-1.5 rounded-full bg-[#16a34a]"
-            animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.4, repeat: Infinity }}
-          />
-          <span className="text-[10.5px] font-semibold text-[#166534] tracking-wide">We are Online Now</span>
-        </div>
-
-        {/* Radar rings + center icon */}
-        <div className="relative w-36 h-36 flex items-center justify-center mb-3">
-          {[1, 2, 3].map((ring) => (
-            <motion.div
-              key={ring}
-              className="absolute rounded-full border border-[#3d5a2e]/18"
-              style={{ width: ring * 36 + 12, height: ring * 36 + 12 }}
-              animate={{ scale: [1, 1.14, 1], opacity: [0.55, 0.08, 0.55] }}
-              transition={{ duration: 2.2 + ring * 0.55, repeat: Infinity, delay: ring * 0.38, ease: "easeInOut" }}
-            />
-          ))}
-          {/* Center Livetech hub */}
-          <div className="relative z-10 w-14 h-14 rounded-2xl bg-white shadow-lg shadow-black/[0.12] border border-black/[0.07] flex items-center justify-center">
-            <Image src="/images/logo.png" alt="Livetech" width={36} height={34} />
-          </div>
-        </div>
-
-        <p className="text-[13.5px] font-semibold text-[#0a0a08] mb-1">Ready to connect with you</p>
-        <p className="text-[11.5px] text-black/50 leading-relaxed mb-3">
-          Average first response under{" "}
-          <span className="font-semibold text-black/70">2 hours</span>.
-          <br />
-          Emergency support available 24/7.
-        </p>
-
-        {/* Quick channel chips */}
-        <div className="flex gap-2 flex-wrap justify-center">
-          {[
-            { label: "Email",    href: `mailto:${siteConfig.email.hello}`,                                bg: "#DBEAFE", fg: "#1D4ED8", Icon: Mail          },
-            { label: "Call",     href: `tel:${siteConfig.phone}`,                                        bg: "#DCFCE7", fg: "#15803D", Icon: Phone         },
-            { label: "WhatsApp", href: `https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}`,   bg: "#D1FAE5", fg: "#059669", Icon: MessageSquare },
-          ].map(({ label, href, bg, fg, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-black/[0.07] hover:border-black/[0.15] hover:scale-105 transition-all duration-200"
-              style={{ background: bg }}
-            >
-              <Icon size={11} color={fg} strokeWidth={2} />
-              <span className="text-[10.5px] font-semibold" style={{ color: fg }}>{label}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ── Contact method cards data ── */
-const CONTACT_METHODS = [
-  {
-    Icon: Mail,           label: "Email Us",  value: siteConfig.email.hello,
-    href: `mailto:${siteConfig.email.hello}`,
-    desc: "We respond within 24 hours",
-    bg: "#DBEAFE", fg: "#1D4ED8",
-  },
-  {
-    Icon: Phone,          label: "Call Us",   value: siteConfig.phone,
-    href: `tel:${siteConfig.phone}`,
-    desc: "Mon to Sat, 9 AM to 7 PM IST",
-    bg: "#DCFCE7", fg: "#15803D",
-  },
-  {
-    Icon: MessageSquare,  label: "WhatsApp",  value: "Chat with us",
-    href: `https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}`,
-    desc: "Quick response guaranteed",
-    bg: "#D1FAE5", fg: "#059669",
-  },
-  {
-    Icon: MapPin,         label: "Visit Us",  value: siteConfig.address.line1,
-    href: "https://maps.google.com",
-    desc: siteConfig.address.line2,
-    bg: "#FEF3C7", fg: "#B45309",
-  },
+const hours = [
+  { day: "Monday – Friday", time: "9 AM – 7 PM IST" },
+  { day: "Saturday", time: "9 AM – 5 PM IST" },
+  { day: "Sunday", time: "Closed" },
 ];
 
-/* ── Social SVG icons ── */
-function IcoLinkedIn() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
-    </svg>
-  );
-}
-function IcoInstagram() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-      <rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-    </svg>
-  );
-}
-function IcoTwitterX() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-    </svg>
-  );
-}
-function IcoFacebook() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5">
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-    </svg>
-  );
-}
-function IcoGitHub() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
-      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-    </svg>
-  );
-}
-
-const SOCIALS = [
-  { label: "LinkedIn",  Icon: IcoLinkedIn,  href: siteConfig.social.linkedin,  color: "#0077B5" },
-  { label: "Instagram", Icon: IcoInstagram, href: siteConfig.social.instagram, color: "#E4405F" },
-  { label: "Twitter",   Icon: IcoTwitterX,  href: siteConfig.social.twitter,   color: "#1DA1F2" },
-  { label: "Facebook",  Icon: IcoFacebook,  href: siteConfig.social.facebook,  color: "#1877F2" },
-  { label: "GitHub",    Icon: IcoGitHub,    href: siteConfig.social.github,    color: "#333333" },
+const stats = [
+  { v: "< 2 hrs", l: "Avg. response" },
+  { v: "50+", l: "Projects delivered" },
+  { v: "24/7", l: "Emergency support" },
+  { v: "Free", l: "First consultation" },
 ];
 
-/* ── Shared motion variants ── */
-const fade = {
-  hidden: { opacity: 0, y: 22 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
-};
-const stagger = {
-  hidden: {},
-  show:   { transition: { staggerChildren: 0.08 } },
-};
-const vp = { once: true, margin: "-80px" as const };
+const steps = [
+  { n: "01", t: "We reply", d: "Within 24 hours, a real person reads your brief and replies with first thoughts and questions." },
+  { n: "02", t: "Discovery call", d: "A free 30-minute call to dig into goals, users, scope and timeline." },
+  { n: "03", t: "Plan & proposal", d: "A clear roadmap with milestones, estimate and the team who'll build it." },
+];
 
-/* ════════ Main export ════════ */
-export function ContactContent() {
-  const methodsRef = useRef<HTMLDivElement>(null);
-  const formRef    = useRef<HTMLDivElement>(null);
-  const methodsIn  = useInView(methodsRef, vp);
-  const formIn     = useInView(formRef,    vp);
-
+function Chars({ text, offset = 0 }: { text: string; offset?: number }) {
+  const words = text.split(" ");
   return (
     <>
-      {/* ─── Hero ─── */}
-      <section className="relative pt-20 pb-8 overflow-hidden" style={{ background: "#f5f5f7" }}>
-        <HeroBackground />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] shadow-sm mb-4 text-[11px] font-semibold text-black/52 uppercase tracking-wider"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3d5a2e]" />
-            Get In Touch
-          </motion.div>
-
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-            className="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold text-[#0a0a08] leading-[1.06] tracking-[-0.03em] mb-3"
-          >
-            {"Let's Build Something"}
-            <br />
-            <span className="text-[#3d5a2e]">Extraordinary</span>
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22, duration: 0.6 }}
-            className="text-[15px] text-black/55 max-w-[480px] mx-auto leading-relaxed mb-6"
-          >
-            Have a project in mind? Drop us a message and our team will get back within 24 hours
-            {" "}&mdash; no commitment required.
-          </motion.p>
-
-          {/* Quick-stat chips */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.5 }}
-            className="flex items-center justify-center gap-3 flex-wrap"
-          >
-            {[
-              { val: "< 2 hrs", lbl: "Avg. Response"      },
-              { val: "50+",     lbl: "Projects Delivered"  },
-              { val: "24 / 7",  lbl: "Emergency Support"   },
-              { val: "Free",    lbl: "First Consultation"  },
-            ].map(({ val, lbl }) => (
-              <div key={lbl} className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/[0.07] shadow-sm">
-                <span className="text-[13px] font-bold text-[#0a0a08]">{val}</span>
-                <span className="text-[11px] text-black/45">{lbl}</span>
-              </div>
+      {words.map((word, w) => {
+        const start = offset + words.slice(0, w).join(" ").length + (w ? 1 : 0);
+        return (
+          // Each word stays on one line; characters still rise one by one.
+          <span key={w} className="inline-block whitespace-nowrap">
+            {word.split("").map((c, k) => (
+              <span key={k} className="char-rise" style={{ "--i": start + k } as React.CSSProperties}>
+                {c}
+              </span>
             ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ─── Contact method cards ─── */}
-      <section className="py-6" ref={methodsRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-            variants={stagger} initial="hidden" animate={methodsIn ? "show" : "hidden"}
-          >
-            {CONTACT_METHODS.map(({ Icon, label, value, href, desc, bg, fg }) => (
-              <motion.a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                variants={fade}
-                whileHover={{ y: -5, boxShadow: "0 18px 44px rgba(0,0,0,0.09)" }}
-                className="group p-5 rounded-2xl bg-white border border-black/[0.07] transition-colors duration-300 block"
-              >
-                {/* Colored icon tile */}
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: bg }}
-                >
-                  <Icon size={18} color={fg} strokeWidth={1.8} />
-                </div>
-                <p className="text-[10px] text-black/42 mb-0.5 uppercase tracking-widest font-semibold">{label}</p>
-                <p className="text-[13px] font-semibold text-[#0a0a08] mb-1 leading-snug">{value}</p>
-                <p className="text-[11px] text-black/45 leading-snug">{desc}</p>
-                {/* Hover arrow */}
-                <div
-                  className="mt-3 flex items-center gap-1 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  style={{ color: fg }}
-                >
-                  Connect <ArrowRight size={10} />
-                </div>
-              </motion.a>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ─── Form + Sidebar ─── */}
-      <section className="pb-14" ref={formRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="grid lg:grid-cols-5 gap-6"
-            variants={stagger} initial="hidden" animate={formIn ? "show" : "hidden"}
-          >
-            {/* Contact form + Also Reach Us At */}
-            <motion.div variants={fade} className="lg:col-span-3 space-y-4">
-              <ContactFormSection />
-
-              {/* Also reach us + social — below the form */}
-              <div className="p-5 rounded-2xl bg-white border border-black/[0.07] shadow-sm">
-                <h3 className="text-[13px] font-semibold text-[#0a0a08] mb-3">Also Reach Us At</h3>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 mb-4">
-                  {[
-                    { lbl: "Sales",   email: siteConfig.email.sales   },
-                    { lbl: "Support", email: siteConfig.email.support },
-                  ].map(({ lbl, email }) => (
-                    <div key={lbl} className="flex items-center gap-2">
-                      <span className="text-[12px] text-black/50">{lbl}:</span>
-                      <a
-                        href={`mailto:${email}`}
-                        className="text-[12px] text-[#3d5a2e]/75 hover:text-[#3d5a2e] transition-colors font-medium"
-                      >
-                        {email}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Social platforms */}
-                <div className="pt-3.5 border-t border-black/[0.06] flex items-center gap-4">
-                  <p className="text-[10px] text-black/38 uppercase tracking-widest font-semibold flex-shrink-0">Follow Us</p>
-                  <div className="flex gap-2 flex-wrap">
-                    {SOCIALS.map(({ label, Icon, href, color }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={label}
-                        className="group flex items-center justify-center w-8 h-8 rounded-lg bg-black/[0.03] border border-black/[0.07] hover:border-black/[0.20] hover:bg-black/[0.06] transition-all duration-200"
-                        style={{ color }}
-                      >
-                        <Icon />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Sidebar */}
-            <motion.div variants={fade} className="lg:col-span-2 space-y-4">
-
-              {/* Unique signal/online card */}
-              <SignalCard />
-
-              {/* Working hours */}
-              <div className="p-5 rounded-2xl bg-white border border-black/[0.07] shadow-sm">
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div className="w-7 h-7 rounded-lg bg-[#FEF3C7] flex items-center justify-center">
-                    <Clock size={14} color="#B45309" strokeWidth={2} />
-                  </div>
-                  <h3 className="text-[13px] font-semibold text-[#0a0a08]">Working Hours</h3>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    { day: "Monday to Friday", time: "9 AM to 7 PM IST", active: true  },
-                    { day: "Saturday",          time: "9 AM to 5 PM IST", active: true  },
-                    { day: "Sunday",             time: "Closed",           active: false },
-                  ].map(({ day, time, active }) => (
-                    <div key={day} className="flex items-center justify-between">
-                      <span className="text-[12px] text-black/58">{day}</span>
-                      <span className={`text-[12px] ${active ? "text-[#0a0a08] font-medium" : "text-black/38"}`}>{time}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 pt-3.5 border-t border-black/[0.06] flex items-center gap-2">
-                  <motion.div
-                    className="w-1.5 h-1.5 rounded-full bg-[#16a34a] flex-shrink-0"
-                    animate={{ opacity: [1, 0.3, 1] }}
-                    transition={{ duration: 1.6, repeat: Infinity }}
-                  />
-                  <span className="text-[11px] text-black/50">Emergency support available 24/7</span>
-                </div>
-              </div>
-
-              {/* Quick actions */}
-              <div className="p-5 rounded-2xl bg-white border border-black/[0.07] shadow-sm">
-                <h3 className="text-[13px] font-semibold text-[#0a0a08] mb-3">Quick Actions</h3>
-                <div className="space-y-1">
-                  {[
-                    { href: "/book-consultation", Icon: Calendar,     title: "Book a Consultation", sub: "30-min free discovery call" },
-                    { href: "/request-quote",     Icon: MessageSquare, title: "Request a Quote",    sub: "Get pricing for your project" },
-                  ].map(({ href, Icon, title, sub }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#3d5a2e]/[0.04] transition-colors group"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-black/[0.04] border border-black/[0.07] flex items-center justify-center group-hover:bg-[#3d5a2e]/10 group-hover:border-[#3d5a2e]/20 transition-colors flex-shrink-0">
-                        <Icon size={14} className="text-[#3d5a2e]/70" strokeWidth={1.8} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[12.5px] font-medium text-black/80 group-hover:text-[#0a0a08] transition-colors">{title}</p>
-                        <p className="text-[11px] text-black/45">{sub}</p>
-                      </div>
-                      <ArrowRight size={12} className="text-black/22 group-hover:text-[#3d5a2e]/55 transition-colors flex-shrink-0" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+            {w < words.length - 1 && <span className="inline-block">&nbsp;</span>}
+          </span>
+        );
+      })}
     </>
+  );
+}
+
+export function ContactContent() {
+  const heroRef = useRef<HTMLElement>(null);
+  const stepsRef = useRef<HTMLElement>(null);
+
+  useScrollScene(heroRef, ({ root }) => {
+    gsap.to(root.querySelector(".ct-title"), {
+      yPercent: 12,
+      ease: "none",
+      scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 1 },
+    });
+  });
+
+  useScrollScene(stepsRef, ({ root }) => {
+    root.querySelectorAll<HTMLElement>(".ct-step").forEach((el, i) => {
+      gsap.from(el, {
+        y: 80,
+        opacity: 0,
+        duration: 1.2,
+        delay: i * 0.1,
+        ease: "expo.out",
+        scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none reverse" },
+      });
+    });
+  });
+
+  return (
+    <HomeExperience>
+      <HomeNav page current="contact" />
+      <div className="home-grain" aria-hidden />
+
+      {/* ── Hero ── */}
+      <section ref={heroRef} className="scene-3d relative isolate overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44">
+        <div className="blob blob-morph -right-[14vw] -top-[16vw] h-[46vw] w-[46vw] bg-[#F1D6A3]/70" data-sy="14" data-sstart="top top" />
+        <div className="blob blob-morph -bottom-[18vw] -left-[16vw] h-[36vw] w-[36vw] bg-[#F9821B]/85" style={{ animationDelay: "-6s" }} data-sy="-10" data-sstart="top top" />
+
+        <FloatingObject kind="cloud" className="left-[4%] top-[18%] z-0 w-[26vw] md:left-[6%] md:top-[20%] md:w-[12vw]" depth={0.4}
+          float={{ style: "bob", duration: 8, delay: -1.5, amp: 18, rot: 4 }} scroll={{ y: -40, start: "top top" }} intro={0.5} />
+        <FloatingObject kind="gear" spin={40} className="right-[5%] top-[14%] z-20 w-[22vw] md:right-[9%] md:top-[18%] md:w-[10vw]" depth={0.7}
+          float={{ style: "tilt", duration: 9, delay: -2, amp: 16, rot: 8 }} scroll={{ y: 30, r: 30, start: "top top" }} intro={0.65} />
+        <FloatingObject kind="shield" hideOnMobile className="bottom-[14%] left-[10%] z-20 w-[5.5vw]" depth={0.85}
+          float={{ style: "drift", duration: 10, delay: -4, amp: 14, rot: 10 }} scroll={{ y: -50, r: -20, start: "top top" }} intro={0.8} />
+        <FloatingObject kind="tile-code" hideOnMobile className="bottom-[18%] right-[14%] z-20 w-[6vw]" depth={1}
+          float={{ style: "breathe", duration: 7, delay: -2.6, amp: 16, rot: -6 }} scroll={{ y: -70, s: 1.15, start: "top top" }} intro={0.95} />
+        <FloatingObject kind="sparkle" className="left-[40%] top-[17%] z-0 w-[8vw] md:left-[44%] md:w-[3.5vw]" depth={0.6}
+          float={{ style: "tilt", duration: 5.4, delay: -2, amp: 10, rot: 14 }} scroll={{ y: -30, r: 120, start: "top top" }} intro={1.05} />
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-5 text-center md:px-10">
+          <p className="fade-rise mb-6 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-[#151310]/70 md:text-xs" style={{ animationDelay: "0.6s" }}>
+            <span className="h-px w-8 bg-[#151310]/40" />
+            Start a project
+            <span className="h-px w-8 bg-[#151310]/40" />
+          </p>
+          <h1 className="ct-title font-display text-[14.5vw] leading-[0.86] md:text-[11vw] xl:text-[168px]">
+            <span className="line-mask"><Chars text="Tell us what" /></span>
+            <span className="line-mask text-[#F9821B]"><Chars text="you're building." offset={4} /></span>
+          </h1>
+          <p className="fade-rise mx-auto mt-8 max-w-xl text-lg leading-relaxed text-[#151310]/75 md:text-xl" style={{ animationDelay: "0.9s" }}>
+            Share a few details and we&apos;ll come back within 24 hours with first thoughts and next steps. No commitment.
+          </p>
+
+          <div className="fade-rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "1.05s" }}>
+            <button
+              onClick={() => scrollToSection("#brief")}
+              className="group flex items-center gap-3 rounded-full bg-[#151310] py-3 pl-7 pr-3 text-sm font-semibold uppercase tracking-[0.1em] text-[#F4EBDD] transition-transform duration-300 hover:scale-[1.04]"
+            >
+              Write the brief
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#F9821B] text-[#151310] transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </button>
+            <Link
+              href="/book-consultation"
+              className="rounded-full border-[1.5px] border-[#151310] px-7 py-[18px] text-sm font-semibold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-[#151310] hover:text-[#F4EBDD]"
+            >
+              Book a free call
+            </Link>
+          </div>
+
+          <ul className="fade-rise mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[#151310]/10 bg-[#151310]/10 md:grid-cols-4" style={{ animationDelay: "1.2s" }}>
+            {stats.map((s) => (
+              <li key={s.l} className="bg-[#F4EBDD] px-4 py-5">
+                <div className="font-display text-4xl text-[#151310]">{s.v}</div>
+                <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#151310]/55">{s.l}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── Brief form + contact sidebar ── */}
+      <section id="brief" className="relative z-10 scroll-mt-28 pb-24 md:pb-32">
+        <div className="mx-auto grid max-w-[1320px] items-start gap-6 px-5 md:px-10 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-8">
+            <ContactFormSection />
+          </div>
+
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:col-span-4">
+            <div className="relative overflow-hidden rounded-[32px] bg-[#151310] p-7 text-[#F4EBDD] md:p-8">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(249,130,27,0.3),transparent)]" />
+              <div className="relative">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#F4EBDD]/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#F9821B] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F9821B]" />
+                  </span>
+                  We&apos;re online
+                </div>
+                <h3 className="font-display text-4xl">Prefer to talk?</h3>
+
+                <ul className="mt-6 divide-y divide-[#F4EBDD]/10 border-y border-[#F4EBDD]/10">
+                  {methods.map(({ Icon, label, value, href }) => {
+                    const inner = (
+                      <>
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#F9821B] text-[#151310]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4EBDD]/50">{label}</span>
+                          <span className="block truncate text-[15px] text-[#F4EBDD]">{value}</span>
+                        </span>
+                        {href && <ArrowUpRight className="h-4 w-4 shrink-0 opacity-40 transition-all group-hover:opacity-100" />}
+                      </>
+                    );
+                    return (
+                      <li key={label}>
+                        {href ? (
+                          <a
+                            href={href}
+                            target={href.startsWith("http") ? "_blank" : undefined}
+                            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                            className="group flex items-center gap-4 py-4 transition-colors hover:text-[#F9821B]"
+                          >
+                            {inner}
+                          </a>
+                        ) : (
+                          <div className="flex items-center gap-4 py-4">{inner}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="mt-6">
+                  <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4EBDD]/50">Working hours</div>
+                  <ul className="space-y-2 text-[14px]">
+                    {hours.map((h) => (
+                      <li key={h.day} className="flex justify-between gap-4">
+                        <span className="text-[#F4EBDD]/65">{h.day}</span>
+                        <span className={h.time === "Closed" ? "text-[#F4EBDD]/40" : "text-[#F4EBDD]"}>{h.time}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-3">
+              {[
+                { href: "/book-consultation", Icon: Calendar, t: "Book a consultation", s: "30-min free discovery call" },
+                { href: "/request-quote", Icon: FileText, t: "Request a quote", s: "Pricing for your project" },
+              ].map(({ href, Icon, t, s }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex items-center gap-4 rounded-[24px] border border-[#151310]/10 bg-[#FFFAF2] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#151310]/25 hover:shadow-[0_20px_40px_-24px_rgba(60,25,0,0.4)]"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#F1D6A3] text-[#151310] transition-colors group-hover:bg-[#F9821B]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-[15px] font-semibold">{t}</span>
+                    <span className="block text-[13px] text-[#151310]/55">{s}</span>
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" />
+                </Link>
+              ))}
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* ── What happens next ── */}
+      <section ref={stepsRef} className="relative z-10 pb-28 md:pb-40">
+        <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 className="font-display text-[15vw] leading-[0.86] md:text-[8vw] xl:text-[120px]">
+              What happens<br />
+              <span className="text-[#F9821B]">next.</span>
+            </h2>
+            <p className="max-w-sm text-lg leading-relaxed text-[#151310]/70">
+              A simple, transparent start. You&apos;ll know exactly who you&apos;re talking to and what comes next.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <article
+                key={s.n}
+                className={`ct-step relative overflow-hidden rounded-[28px] p-8 md:p-10 ${
+                  i === 1 ? "bg-[#F9821B]" : i === 2 ? "bg-[#151310] text-[#F4EBDD]" : "bg-[#F1D6A3]"
+                }`}
+              >
+                <span className={`font-display absolute -bottom-6 -right-2 text-[150px] leading-none ${i === 2 ? "text-[#F4EBDD]/10" : "text-[#151310]/10"}`}>
+                  {s.n}
+                </span>
+                <span className={`text-xs font-semibold ${i === 2 ? "text-[#F9821B]" : "text-[#151310]/60"}`}>{s.n}</span>
+                <h3 className="font-display mt-3 text-4xl md:text-5xl">{s.t}</h3>
+                <p className={`relative mt-4 max-w-xs text-[15px] leading-relaxed ${i === 2 ? "text-[#F4EBDD]/70" : "text-[#151310]/75"}`}>{s.d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <HomeFooter />
+    </HomeExperience>
   );
 }

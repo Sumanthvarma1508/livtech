@@ -15,7 +15,7 @@ const projects: Record<string, {
     client: "MediCare Solutions",
     category: "Web App",
     industry: "Healthcare",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80",
     description: "A comprehensive patient management portal enabling online appointments, medical records access, and telemedicine consultations for a 500-bed hospital network.",
     challenge: "The hospital was managing appointments manually with a 3-day wait for scheduling and 40% no-show rates. Patient records were siloed across departments.",
     solution: "We built a unified portal with real-time appointment booking, automated SMS reminders, video consultation integration, and a shared EHR system across all departments.",

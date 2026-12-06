@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Media Library" };
 
 const files = [
   { id: "1", name: "hero-banner.jpg", type: "image", size: "234 KB", url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=300&q=70", uploaded: "Jun 20, 2025" },
-  { id: "2", name: "portfolio-medicare.jpg", type: "image", size: "189 KB", url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=300&q=70", uploaded: "Jun 18, 2025" },
+  { id: "2", name: "portfolio-medicare.jpg", type: "image", size: "189 KB", url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=300&q=70", uploaded: "Jun 18, 2025" },
   { id: "3", name: "portfolio-edulearn.jpg", type: "image", size: "156 KB", url: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=300&q=70", uploaded: "Jun 16, 2025" },
   { id: "4", name: "about-team.jpg", type: "image", size: "210 KB", url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&q=70", uploaded: "Jun 14, 2025" },
   { id: "5", name: "blog-webdev.jpg", type: "image", size: "178 KB", url: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300&q=70", uploaded: "Jun 12, 2025" },

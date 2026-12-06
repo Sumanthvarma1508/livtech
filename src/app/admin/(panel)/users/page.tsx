@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Plus, Edit, Shield, Trash2 } from "lucide-react";
+import { Plus, Edit, Trash2 } from "lucide-react";
 
 export const metadata: Metadata = { title: "Users" };
 

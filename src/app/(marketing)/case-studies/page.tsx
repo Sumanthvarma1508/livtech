@@ -9,18 +9,18 @@ export const metadata: Metadata = {
   title: "Case Studies",
   description: "In-depth case studies showing how Livtech delivers measurable business results for clients across healthcare, education, retail, finance, and more.",
   keywords: ["software case studies India", "web development results", "app development success stories", "digital transformation case study"],
-  alternates: { canonical: "https://livetech.in/case-studies" },
+  alternates: { canonical: "/case-studies" },
   openGraph: {
     title: "Case Studies | Livtech",
     description: "Real results from real projects -- see how Livtech transforms businesses with technology.",
-    url: "https://livetech.in/case-studies",
+    url: "/case-studies",
     images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Livtech Case Studies" }],
   },
   twitter: { card: "summary_large_image", title: "Case Studies | Livtech", description: "Real results from real projects -- see how Livtech transforms businesses with technology." },
 };
 
 const cases = [
-  { slug: "medicare-patient-portal",  title: "MediCare Patient Portal Transformation",  industry: "Healthcare",   result: "70% reduction in scheduling time", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80", summary: "How we built a hospital patient management system that eliminated manual scheduling, reduced no-shows by 28%, and improved patient satisfaction to 4.8/5." },
+  { slug: "medicare-patient-portal",  title: "MediCare Patient Portal Transformation",  industry: "Healthcare",   result: "70% reduction in scheduling time", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80", summary: "How we built a hospital patient management system that eliminated manual scheduling, reduced no-shows by 28%, and improved patient satisfaction to 4.8/5." },
   { slug: "edulearn-lms-platform",    title: "EduLearn: 50,000 Students on Day One",   industry: "Education",    result: "78% course completion rate",        image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80", summary: "We built a full-featured LMS that scaled from 0 to 50,000 students in 6 months, tripling the client's revenue in the first year." },
   { slug: "retailmax-ecommerce",      title: "RetailMax: From 100 to 10,000 Daily Orders", industry: "E-Commerce", result: "47% increase in conversion rate",   image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80", summary: "A complete e-commerce platform rebuild on microservices that handled Black Friday traffic with zero downtime and increased conversions by 47%." },
   { slug: "logitrack-fleet",          title: "LogiTrack GPS Fleet Management",          industry: "Logistics",    result: "35% logistics efficiency gain",     image: "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80", summary: "Real-time GPS tracking, route optimization, and driver management for a 500-vehicle fleet across 12 states." },
@@ -41,7 +41,7 @@ export default function CaseStudiesPage() {
             Real Projects. <span className="gradient-text-static">Real Results.</span>
           </h1>
           <p className="text-[15px] text-black/60 max-w-xl mx-auto leading-relaxed">
-            Deep dives into how we've solved complex business problems with technology â€" with measurable outcomes.
+            Deep dives into how we&apos;ve solved complex business problems with technology â€&quot; with measurable outcomes.
           </p>
         </div>
       </section>

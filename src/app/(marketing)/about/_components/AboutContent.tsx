@@ -371,7 +371,7 @@ export function AboutContent() {
       </section>
 
       {/* ══ 3. STORY + TIMELINE ══ */}
-      <section className="relative py-10 lg:py-14 bg-white">
+      <section className="relative overflow-x-clip py-10 lg:py-14 bg-white">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">

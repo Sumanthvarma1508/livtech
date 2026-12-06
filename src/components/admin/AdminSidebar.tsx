@@ -29,6 +29,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
+import { signOut } from "next-auth/react";
 
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -118,7 +119,7 @@ export function AdminSidebar() {
             </div>
           </div>
         )}
-        <button className={cn("flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 transition-colors px-2 py-1.5 rounded-lg hover:bg-black/[0.04] w-full", collapsed && "justify-center")}>
+        <button type="button" onClick={() => signOut({ callbackUrl: "/admin/login" })} className={cn("flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 transition-colors px-2 py-1.5 rounded-lg hover:bg-black/[0.04] w-full", collapsed && "justify-center")}>
           <LogOut className="w-4 h-4" />
           {!collapsed && "Sign Out"}
         </button>

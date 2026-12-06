@@ -17,6 +17,7 @@ const schema = z.object({
   budget: z.string().optional(),
   preferredDate: z.string().optional(),
   message: z.string().optional(),
+  website: z.string().optional(),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -45,12 +46,18 @@ export function ConsultationForm() {
 
   const onSubmit = async (data: FormData) => {
     try {
-      await new Promise((r) => setTimeout(r, 1000));
+      const res = await fetch("/api/consultation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(json?.message);
       setSubmitted(true);
       reset();
-      toast.success("Consultation booked! We'll confirm your slot via email.");
-    } catch {
-      toast.error("Failed to book. Please try again.");
+      toast.success("Request received! We'll confirm your slot via email.");
+    } catch (e) {
+      toast.error((e as Error).message || "Failed to book. Please try again or call us directly.");
     }
   };
 
@@ -60,7 +67,7 @@ export function ConsultationForm() {
         <div className="w-14 h-14 rounded-2xl bg-[#86a372]/12 border border-[#3d5a2e]/20 flex items-center justify-center mx-auto mb-4">
           <CheckCircle className="w-7 h-7 text-[#3d5a2e]" />
         </div>
-        <h3 className="text-[17px] font-semibold text-[#0a0a08] mb-2">Consultation Booked!</h3>
+        <h3 className="text-[17px] font-semibold text-[#0a0a08] mb-2">Request Received!</h3>
         <p className="text-[13px] text-black/60">
           We&apos;ll send you a calendar invite and confirmation email within 2 hours.
         </p>
@@ -69,8 +76,9 @@ export function ConsultationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="p-6 rounded-2xl bg-black/[0.02] border border-black/[0.07] space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="relative p-6 rounded-2xl bg-black/[0.02] border border-black/[0.07] space-y-4">
       <h2 className="text-[15px] font-semibold text-[#0a0a08]">Schedule Your Call</h2>
+      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" {...register("website")} />
 
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2 sm:col-span-1">
