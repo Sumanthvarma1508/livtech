@@ -4,7 +4,7 @@ import { Star, Check, Trash2 } from "lucide-react";
 export const metadata: Metadata = { title: "Testimonials" };
 
 const testimonials = [
-  { id: "1", name: "Rajesh Kumar", role: "CEO", company: "MediCare Solutions", content: "Livetech built our entire hospital management system in just 4 months...", rating: 5, status: "APPROVED", date: "Jan 10, 2025" },
+  { id: "1", name: "Rajesh Kumar", role: "CEO", company: "MediCare Solutions", content: "Livtech built our entire hospital management system in just 4 months...", rating: 5, status: "APPROVED", date: "Jan 10, 2025" },
   { id: "2", name: "Priya Sharma", role: "CTO", company: "EduTech Pro", content: "Our e-learning platform now serves 50,000+ students seamlessly...", rating: 5, status: "APPROVED", date: "Jan 5, 2025" },
   { id: "3", name: "Arun Patel", role: "Founder", company: "RetailMax", content: "Our e-commerce conversion rate increased by 47% after the redesign...", rating: 5, status: "PENDING", date: "Jan 15, 2025" },
 ];

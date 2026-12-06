@@ -175,7 +175,7 @@ export function ServicesContent() {
           </motion.h1>
 
           <motion.p variants={fadeUp} className="text-[15px] text-black/52 leading-relaxed max-w-xl mx-auto">
-            From your first website to enterprise-scale infrastructure — Livetech.in provides
+            From your first website to enterprise-scale infrastructure — Livtech provides
             14 specialised technology services under one roof.
           </motion.p>
         </motion.div>

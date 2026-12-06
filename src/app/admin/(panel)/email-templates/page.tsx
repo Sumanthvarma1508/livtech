@@ -4,10 +4,10 @@ import { Mail, Edit, Eye } from "lucide-react";
 export const metadata: Metadata = { title: "Email Templates" };
 
 const templates = [
-  { id: "1", name: "Contact Form Confirmation", trigger: "contact_form_submit", subject: "Thanks for reaching out — Livetech.in", lastUpdated: "Jun 10, 2025", status: "ACTIVE" },
-  { id: "2", name: "Quote Request Acknowledgment", trigger: "quote_form_submit", subject: "Your quote request is in! — Livetech.in", lastUpdated: "Jun 8, 2025", status: "ACTIVE" },
-  { id: "3", name: "Consultation Booking Confirmed", trigger: "consultation_booked", subject: "Consultation confirmed — Livetech.in", lastUpdated: "Jun 5, 2025", status: "ACTIVE" },
-  { id: "4", name: "Newsletter Welcome", trigger: "newsletter_subscribe", subject: "Welcome to the Livetech newsletter!", lastUpdated: "May 30, 2025", status: "ACTIVE" },
+  { id: "1", name: "Contact Form Confirmation", trigger: "contact_form_submit", subject: "Thanks for reaching out — Livtech", lastUpdated: "Jun 10, 2025", status: "ACTIVE" },
+  { id: "2", name: "Quote Request Acknowledgment", trigger: "quote_form_submit", subject: "Your quote request is in! — Livtech", lastUpdated: "Jun 8, 2025", status: "ACTIVE" },
+  { id: "3", name: "Consultation Booking Confirmed", trigger: "consultation_booked", subject: "Consultation confirmed — Livtech", lastUpdated: "Jun 5, 2025", status: "ACTIVE" },
+  { id: "4", name: "Newsletter Welcome", trigger: "newsletter_subscribe", subject: "Welcome to the Livtech newsletter!", lastUpdated: "May 30, 2025", status: "ACTIVE" },
   { id: "5", name: "Admin New Lead Alert", trigger: "admin_new_lead", subject: "🔔 New lead from [Name]", lastUpdated: "May 25, 2025", status: "ACTIVE" },
 ];
 

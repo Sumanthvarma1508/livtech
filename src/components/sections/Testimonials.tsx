@@ -104,7 +104,7 @@ export function Testimonials() {
             Worldwide
           </h2>
           <p className="text-[14px] text-black/48 leading-relaxed mb-8">
-            Join 45+ companies that trust Livetech to build their most critical digital products.
+            Join 45+ companies that trust Livtech to build their most critical digital products.
           </p>
           <Link
             href="/testimonials"
@@ -137,7 +137,7 @@ export function Testimonials() {
             Loved by <span className="text-[#3d5a2e]">Businesses</span> Worldwide
           </h2>
           <p className="text-[13px] text-black/48 leading-relaxed max-w-sm mx-auto">
-            Join 45+ companies that trust Livetech to build their most critical digital products.
+            Join 45+ companies that trust Livtech to build their most critical digital products.
           </p>
         </motion.div>
 

@@ -77,7 +77,7 @@ export function AdminSidebar() {
         </div>
         {!collapsed && (
           <div>
-            <p className="text-sm font-bold text-[#0a0a08]">Livetech.in</p>
+            <p className="text-sm font-bold text-[#0a0a08]">Livtech</p>
             <p className="text-[10px] text-slate-500">Admin Panel</p>
           </div>
         )}

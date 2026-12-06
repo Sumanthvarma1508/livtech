@@ -69,7 +69,7 @@ const jobs: Record<string, {
     department: "Marketing",
     location: "Hyderabad",
     type: "Full-Time",
-    description: "Drive growth for Livetech.in and our clients through data-driven digital marketing campaigns across SEO, paid ads, social media, and content.",
+    description: "Drive growth for Livtech and our clients through data-driven digital marketing campaigns across SEO, paid ads, social media, and content.",
     responsibilities: [
       "Plan and execute multi-channel digital marketing campaigns",
       "Manage Google Ads, Meta Ads, and LinkedIn campaigns",
@@ -159,7 +159,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const job = jobs[slug];
   if (!job) return { title: "Job Not Found" };
   return {
-    title: `${job.title} — Careers at Livetech.in`,
+    title: `${job.title} — Careers at Livtech`,
     description: job.description,
   };
 }
@@ -240,7 +240,7 @@ export default async function CareerDetailPage({ params }: { params: Promise<{ s
               <h3 className="text-[12px] font-semibold text-[#0a0a08] mb-2">Ready to Apply?</h3>
               <p className="text-[11px] text-black/58 mb-4">Send your resume and portfolio to our careers team.</p>
               <a
-                href="mailto:careers@livetech.in"
+                href="mailto:careers@livtech.in"
                 className="block w-full text-center py-2.5 px-4 rounded-full bg-[#0a0a08] text-white text-[12px] font-semibold hover:bg-[#0a0a08]/90 transition-colors"
               >
                 Apply Now

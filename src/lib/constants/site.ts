@@ -2,13 +2,13 @@ export const siteConfig = {
   name: "Livtech",
   tagline: "Transforming Ideas into Powerful Digital Solutions",
   description:
-    "Livetech.in is a modern technology company delivering complete digital transformation solutions for startups, businesses, enterprises, educational institutions, healthcare organizations, and government agencies.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://livetech.in",
+    "Livtech is a modern technology company delivering complete digital transformation solutions for startups, businesses, enterprises, educational institutions, healthcare organizations, and government agencies.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://livtech.in",
   ogImage: "/images/og-image.png",
   email: {
     hello: "info@livtech.in",
-    support: "support@livetech.in",
-    sales: "sales@livetech.in",
+    support: "support@livtech.in",
+    sales: "sales@livtech.in",
   },
   phone: "+91-8074991699",
   whatsapp: "+91-8074991699",
@@ -20,8 +20,8 @@ export const siteConfig = {
   hours: "Monday to Saturday, 9 AM – 7 PM IST",
   social: {
     linkedin: "https://linkedin.com/company/livetech-in",
-    instagram: "https://instagram.com/livetech.in",
-    facebook: "https://facebook.com/livetech.in",
+    instagram: "https://instagram.com/livtech.in",
+    facebook: "https://facebook.com/livtech.in",
     twitter: "https://x.com/livetech_in",
     github: "https://github.com/livetech-in",
     youtube: "https://youtube.com/@livetech-in",

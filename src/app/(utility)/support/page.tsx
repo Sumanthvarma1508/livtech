@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
   title: "Support Center",
-  description: "Get help from Livetech.in's support team. We're available 24/7 for critical issues and during business hours for general queries.",
+  description: "Get help from Livtech's support team. We're available 24/7 for critical issues and during business hours for general queries.",
 };
 
 const channels = [
@@ -19,7 +19,7 @@ const channels = [
 const resources = [
   { icon: FileQuestion, title: "FAQ",             desc: "Answers to the most common questions about our services and process.", href: "/faq" },
   { icon: BookOpen,    title: "Blog & Guides",    desc: "Technical guides, best practices, and industry insights from our team.",  href: "/blog" },
-  { icon: Zap,         title: "Service Status",   desc: "Check the uptime and incident status of Livetech-managed infrastructure.", href: "#" },
+  { icon: Zap,         title: "Service Status",   desc: "Check the uptime and incident status of Livtech-managed infrastructure.", href: "#" },
 ];
 
 export default function SupportPage() {

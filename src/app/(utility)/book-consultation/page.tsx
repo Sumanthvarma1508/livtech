@@ -6,7 +6,7 @@ import { Clock, CheckCircle, Users, Calendar } from "lucide-react";
 export const metadata: Metadata = {
   title: "Book a Free Consultation",
   description:
-    "Schedule a free 30-minute consultation with Livetech.in's technology experts. Discuss your project, get expert advice, and learn how we can help.",
+    "Schedule a free 30-minute consultation with Livtech's technology experts. Discuss your project, get expert advice, and learn how we can help.",
 };
 
 const benefits = [

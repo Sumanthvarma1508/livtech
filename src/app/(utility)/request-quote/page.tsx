@@ -5,7 +5,7 @@ import { CheckCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
-  description: "Get a detailed project quote from Livetech.in. Tell us about your project and we'll provide a comprehensive proposal within 24 hours.",
+  description: "Get a detailed project quote from Livtech. Tell us about your project and we'll provide a comprehensive proposal within 24 hours.",
 };
 
 const inclusions = [

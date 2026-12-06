@@ -11,7 +11,7 @@ const logs = [
   { id: "5", user: "Anika R.", action: "Responded to lead", entity: "Arun Sharma — Web Dev", type: "lead", time: "5 hr ago" },
   { id: "6", user: "Deepa S.", action: "Uploaded media", entity: "portfolio-medicare-1.jpg", type: "media", time: "6 hr ago" },
   { id: "7", user: "Vikram N.", action: "Created blog post", entity: "SEO Technical Guide 2025 (Draft)", type: "blog", time: "1 day ago" },
-  { id: "8", user: "Sumanth V.", action: "Invited user", entity: "deepa@livetech.in", type: "user", time: "2 days ago" },
+  { id: "8", user: "Sumanth V.", action: "Invited user", entity: "deepa@livtech.in", type: "user", time: "2 days ago" },
 ];
 
 const typeIcons: Record<string, { icon: typeof Activity; color: string }> = {

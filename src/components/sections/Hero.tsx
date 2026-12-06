@@ -72,7 +72,7 @@ function OrbitDisplay({ radius }: { radius: number }) {
         >
           <Image
             src="/images/logo.png"
-            alt="Livetech"
+            alt="Livtech"
             width={Math.round(hubSz * 0.63)}
             height={Math.round(hubSz * 0.60)}
           />

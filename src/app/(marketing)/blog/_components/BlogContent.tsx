@@ -296,7 +296,7 @@ export function BlogContent({ posts: POSTS }: { posts: Post[] }) {
             className="text-[15px] text-black/55 max-w-[500px] mx-auto leading-relaxed mb-10"
           >
             Expert perspectives on web development, mobile apps, cloud, AI, cybersecurity,
-            and digital transformation from the Livetech team.
+            and digital transformation from the Livtech team.
           </motion.p>
 
           {/* Stats chips */}

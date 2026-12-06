@@ -4,10 +4,10 @@ import { Plus, Edit, Trash2 } from "lucide-react";
 export const metadata: Metadata = { title: "Users" };
 
 const users = [
-  { id: "1", name: "Sumanth Varma", email: "admin@livetech.in", role: "SUPER_ADMIN", status: "ACTIVE", lastLogin: "Today, 10:23 AM" },
-  { id: "2", name: "Anika Reddy", email: "anika@livetech.in", role: "ADMIN", status: "ACTIVE", lastLogin: "Today, 9:45 AM" },
-  { id: "3", name: "Vikram Naidu", email: "vikram@livetech.in", role: "EDITOR", status: "ACTIVE", lastLogin: "Yesterday, 6:30 PM" },
-  { id: "4", name: "Deepa Sharma", email: "deepa@livetech.in", role: "EDITOR", status: "ACTIVE", lastLogin: "Jun 25, 2025" },
+  { id: "1", name: "Sumanth Varma", email: "admin@livtech.in", role: "SUPER_ADMIN", status: "ACTIVE", lastLogin: "Today, 10:23 AM" },
+  { id: "2", name: "Anika Reddy", email: "anika@livtech.in", role: "ADMIN", status: "ACTIVE", lastLogin: "Today, 9:45 AM" },
+  { id: "3", name: "Vikram Naidu", email: "vikram@livtech.in", role: "EDITOR", status: "ACTIVE", lastLogin: "Yesterday, 6:30 PM" },
+  { id: "4", name: "Deepa Sharma", email: "deepa@livtech.in", role: "EDITOR", status: "ACTIVE", lastLogin: "Jun 25, 2025" },
 ];
 
 const roleColors: Record<string, string> = {

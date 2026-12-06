@@ -20,8 +20,8 @@ export default function SeoSettingsPage() {
         {
           icon: Globe, title: "Default Meta Tags",
           fields: [
-            { label: "Site Title", value: "Livetech.in — Digital Transformation Experts", type: "text" },
-            { label: "Meta Description", value: "Livetech.in provides expert web development, mobile apps, UI/UX design, digital marketing, AI solutions, and more for businesses across 16 industries.", type: "textarea" },
+            { label: "Site Title", value: "Livtech — Digital Transformation Experts", type: "text" },
+            { label: "Meta Description", value: "Livtech provides expert web development, mobile apps, UI/UX design, digital marketing, AI solutions, and more for businesses across 16 industries.", type: "textarea" },
             { label: "Default Keywords", value: "web development, mobile app development, UI/UX design, digital marketing, SEO, cloud solutions", type: "text" },
           ],
         },
@@ -29,7 +29,7 @@ export default function SeoSettingsPage() {
           icon: Share2, title: "Open Graph",
           fields: [
             { label: "OG Image URL", value: "/images/og-image.png", type: "text" },
-            { label: "OG Site Name", value: "Livetech.in", type: "text" },
+            { label: "OG Site Name", value: "Livtech", type: "text" },
             { label: "Twitter Handle", value: "@livetech_in", type: "text" },
           ],
         },

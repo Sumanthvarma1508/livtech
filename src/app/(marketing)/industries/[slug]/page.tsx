@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!industry) return { title: "Industry Not Found" };
   return {
     title: `${industry.name} Technology Solutions`,
-    description: `Livetech.in provides specialized digital solutions for the ${industry.name} sector. ${industry.description}`,
+    description: `Livtech provides specialized digital solutions for the ${industry.name} sector. ${industry.description}`,
   };
 }
 

@@ -19,11 +19,11 @@ export default function SettingsPage() {
         </div>
         <div className="p-5 space-y-4">
           {[
-            { label: "Site Name", value: "Livetech.in", type: "text" },
-            { label: "Site URL", value: "https://livetech.in", type: "url" },
+            { label: "Site Name", value: "Livtech", type: "text" },
+            { label: "Site URL", value: "https://livtech.in", type: "url" },
             { label: "Tagline", value: "Transforming Ideas into Powerful Digital Solutions", type: "text" },
-            { label: "Contact Email", value: "hello@livetech.in", type: "email" },
-            { label: "Support Email", value: "support@livetech.in", type: "email" },
+            { label: "Contact Email", value: "hello@livtech.in", type: "email" },
+            { label: "Support Email", value: "support@livtech.in", type: "email" },
             { label: "Phone Number", value: "+91-9XXXXXXXXX", type: "tel" },
           ].map(({ label, value, type }) => (
             <div key={label} className="grid grid-cols-3 gap-4 items-center">
@@ -42,9 +42,9 @@ export default function SettingsPage() {
         </div>
         <div className="p-5 space-y-4">
           {[
-            { label: "From Name", value: "Livetech.in", type: "text" },
-            { label: "From Email", value: "hello@livetech.in", type: "email" },
-            { label: "Reply-To", value: "hello@livetech.in", type: "email" },
+            { label: "From Name", value: "Livtech", type: "text" },
+            { label: "From Email", value: "hello@livtech.in", type: "email" },
+            { label: "Reply-To", value: "hello@livtech.in", type: "email" },
           ].map(({ label, value, type }) => (
             <div key={label} className="grid grid-cols-3 gap-4 items-center">
               <label className="text-sm text-slate-400">{label}</label>

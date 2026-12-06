@@ -4,12 +4,12 @@ import { Plus, Search, Edit, Trash2, Eye } from "lucide-react";
 export const metadata: Metadata = { title: "Blog" };
 
 const posts = [
-  { id: "1", title: "Top Web Development Trends Shaping 2025", category: "Web Development", author: "Livetech Team", status: "PUBLISHED", views: 1248, date: "Jan 15, 2025" },
-  { id: "2", title: "Flutter vs React Native: Which to Choose in 2025?", category: "Mobile Dev", author: "Livetech Team", status: "PUBLISHED", views: 987, date: "Jan 8, 2025" },
-  { id: "3", title: "How AI Chatbots Are Transforming Business Automation", category: "AI Solutions", author: "Livetech Team", status: "PUBLISHED", views: 756, date: "Dec 20, 2024" },
-  { id: "4", title: "AWS vs Azure vs Google Cloud: Which Cloud Platform?", category: "Cloud", author: "Livetech Team", status: "PUBLISHED", views: 634, date: "Dec 10, 2024" },
-  { id: "5", title: "The Complete Technical SEO Guide for 2025", category: "SEO", author: "Livetech Team", status: "DRAFT", views: 0, date: "Draft" },
-  { id: "6", title: "Cybersecurity Essentials Every Startup Must Know", category: "Cybersecurity", author: "Livetech Team", status: "PUBLISHED", views: 412, date: "Nov 15, 2024" },
+  { id: "1", title: "Top Web Development Trends Shaping 2025", category: "Web Development", author: "Livtech Team", status: "PUBLISHED", views: 1248, date: "Jan 15, 2025" },
+  { id: "2", title: "Flutter vs React Native: Which to Choose in 2025?", category: "Mobile Dev", author: "Livtech Team", status: "PUBLISHED", views: 987, date: "Jan 8, 2025" },
+  { id: "3", title: "How AI Chatbots Are Transforming Business Automation", category: "AI Solutions", author: "Livtech Team", status: "PUBLISHED", views: 756, date: "Dec 20, 2024" },
+  { id: "4", title: "AWS vs Azure vs Google Cloud: Which Cloud Platform?", category: "Cloud", author: "Livtech Team", status: "PUBLISHED", views: 634, date: "Dec 10, 2024" },
+  { id: "5", title: "The Complete Technical SEO Guide for 2025", category: "SEO", author: "Livtech Team", status: "DRAFT", views: 0, date: "Draft" },
+  { id: "6", title: "Cybersecurity Essentials Every Startup Must Know", category: "Cybersecurity", author: "Livtech Team", status: "PUBLISHED", views: 412, date: "Nov 15, 2024" },
 ];
 
 export default function AdminBlogPage() {

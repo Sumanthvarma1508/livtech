@@ -142,7 +142,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
               <motion.div variants={fadeUp} className="mb-5">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-black/[0.09] shadow-sm">
                   <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: accent }} />
-                  <span className="text-[11px] font-semibold text-black/55 uppercase tracking-wider">Livetech Service</span>
+                  <span className="text-[11px] font-semibold text-black/55 uppercase tracking-wider">Livtech Service</span>
                 </div>
               </motion.div>
 
@@ -239,13 +239,13 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {/* ══ 3. WHY LIVETECH ══ */}
+      {/* ══ 3. WHY LIVTECH ══ */}
       <section className="relative py-10 lg:py-14 bg-white">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="Why Us"
-            title={`Why Livetech for `}
+            title={`Why Livtech for `}
             highlight={service.title + "?"}
             subtitle="Our certified specialists bring years of hands-on experience, a proven delivery methodology, and a commitment to your business outcomes."
             className="mb-10"
@@ -287,7 +287,7 @@ export function ServiceDetailContent({ slug }: { slug: string }) {
             label="Explore More"
             title="Related "
             highlight="Services"
-            subtitle="Discover more ways Livetech can help accelerate your digital transformation."
+            subtitle="Discover more ways Livtech can help accelerate your digital transformation."
             className="mb-8"
           />
           <motion.div

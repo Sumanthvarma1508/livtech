@@ -37,7 +37,7 @@ export function CTA() {
           </h2>
 
           <p className="text-[13.5px] text-black/60 mb-7 max-w-xl mx-auto leading-relaxed">
-            Join 45+ businesses that have partnered with Livetech.in to build powerful digital
+            Join 45+ businesses that have partnered with Livtech to build powerful digital
             solutions. Let&apos;s discuss your project today — consultation is free.
           </p>
 

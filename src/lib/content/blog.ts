@@ -33,7 +33,7 @@ Next.js App Router with React Server Components has fundamentally changed data f
 
 ## What This Means for Businesses
 
-Companies that invest in modern web infrastructure see real business results: higher conversion rates, better search rankings, and lower infrastructure costs. At Livetech, we have helped 45+ clients modernize their web presence and the ROI speaks for itself.`,
+Companies that invest in modern web infrastructure see real business results: higher conversion rates, better search rankings, and lower infrastructure costs. At Livtech, we have helped 45+ clients modernize their web presence and the ROI speaks for itself.`,
   },
   "mobile-app-success-strategies": {
     title: "Mobile App Success: From MVP to Scale",
@@ -47,7 +47,7 @@ Companies that invest in modern web infrastructure see real business results: hi
 
 ## Start with a Real Problem
 
-The best apps we have built at Livetech started with a specific, painful problem. Not "we need an app," but "our customers cannot track their orders in real-time and we are losing 15% to churn."
+The best apps we have built at Livtech started with a specific, painful problem. Not "we need an app," but "our customers cannot track their orders in real-time and we are losing 15% to churn."
 
 ## Choose the Right Stack
 

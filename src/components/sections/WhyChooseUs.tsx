@@ -131,7 +131,7 @@ export function WhyChooseUs() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          label="Why Livetech"
+          label="Why Livtech"
           title="Why 45+ Businesses Choose "
           highlight="Us"
           subtitle="Deep technical expertise meets strategic thinking — delivering solutions that transform, not just function."

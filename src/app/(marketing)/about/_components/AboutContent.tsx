@@ -308,7 +308,7 @@ export function AboutContent() {
             <motion.div variants={fadeUp} className="flex justify-center mb-5">
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-black/[0.09] shadow-sm">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#3d5a2e]/70 animate-pulse" />
-                <span className="text-[11px] font-semibold text-black/55 uppercase tracking-wider">About Livetech</span>
+                <span className="text-[11px] font-semibold text-black/55 uppercase tracking-wider">About Livtech</span>
               </div>
             </motion.div>
 
@@ -322,7 +322,7 @@ export function AboutContent() {
             </motion.h1>
 
             <motion.p variants={fadeUp} className="text-[15px] sm:text-[16px] text-black/52 leading-relaxed mb-8 max-w-xl mx-auto">
-              Livetech.in is a modern technology company delivering complete digital transformation
+              Livtech is a modern technology company delivering complete digital transformation
               solutions for startups, businesses, enterprises, and institutions worldwide.
             </motion.p>
 
@@ -378,7 +378,7 @@ export function AboutContent() {
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={viewportConfig} transition={{ duration: 0.6 }}>
               <SectionHeading label="Our Story" title="From a Hyderabad " highlight="Startup" subtitle="to a National Technology Leader" align="left" className="mb-6" />
               <div className="space-y-4 text-[13.5px] text-black/58 leading-relaxed">
-                <p>Livetech.in was founded in 2016 with a simple but powerful belief: technology should be an enabler for every business, not just large enterprises with massive budgets.</p>
+                <p>Livtech was founded in 2016 with a simple but powerful belief: technology should be an enabler for every business, not just large enterprises with massive budgets.</p>
                 <p>Starting with a team of 5 passionate engineers in Hyderabad, we built our first generation of websites and mobile apps for local businesses. The quality of our work and our commitment to client success quickly earned us a reputation.</p>
                 <p>Today, 2+ years later, we have a team of 20+ specialists across technology, design, marketing, and consulting — serving 45+ clients across India, the UAE, USA, and the UK.</p>
               </div>
@@ -409,7 +409,7 @@ export function AboutContent() {
       <section className="relative py-10 lg:py-14" style={{ background: "#f5f5f7" }}>
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/[0.08] to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading label="Our Team" title="Meet the " highlight="Leaders" subtitle="The experts behind Livetech's award-winning work — a team that cares as much about your success as you do." className="mb-8" />
+          <SectionHeading label="Our Team" title="Meet the " highlight="Leaders" subtitle="The experts behind Livtech's award-winning work — a team that cares as much about your success as you do." className="mb-8" />
           <motion.div initial="hidden" whileInView="visible" viewport={viewportConfig} variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {teamMembers.map((member) => (
               <motion.div key={member.name} variants={fadeUp} className="group">
